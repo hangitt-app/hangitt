@@ -10,11 +10,11 @@ crystallization experiments in a 24-well plate (4 rows × 6 columns).
 - **In a browser:** open `index.html` — or use it live at
   https://bonodip.github.io/hangitt/ Nothing to install, no account, works offline after
   download.
-- **Windows:** download `Hangitt - Windows.zip` from
+- **Windows:** download `Hangitt-Windows.zip` from
   Releases, unzip, and double-click the `.exe`. It opens in its own
-  window. First launch may show "Windows protected your PC" (the app is
-  unsigned): click **More info → Run anyway**.
-- **macOS:** download the Mac zip from Releases, unzip, and open the
+  window. First launch may show "Windows protected your PC":
+  click **More info → Run anyway**.
+- **macOS:** download `Hangitt-macOS.zip` from Releases, unzip, and open the
   app (first time: right-click → Open), or simply open `index.html`.
 
 ## What it does
