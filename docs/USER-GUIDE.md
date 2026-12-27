@@ -6,8 +6,7 @@ account, and your experimental data is never uploaded anywhere.
 
 ## Starting the app
 
-Unzip **Hangitt.zip**, then double-click **Crystallization
-Plate.app**. You can drag it into your Applications folder to keep it there.
+Unzip **Hangitt-macOS.zip**, then double-click **Hangitt.app**. You can drag it into your Applications folder to keep it there.
 
 The first time, macOS may warn that the app is from an unidentified developer
 (it is a personal tool, not App Store software). Right-click (Control-click)
