@@ -13,7 +13,7 @@ heatmap view, and exporting the chart with drop scores.
 ## Use it
 
 - **In a browser:** open `index.html` — or use it live at
-  https://bonodip.github.io/hangitt/ Nothing to install, no account, works offline after
+  https://hangitt-app.github.io/hangitt/ Nothing to install, no account, works offline after
   download.
 - **Windows:** download `Hangitt-Windows.zip` from
   Releases, unzip, and double-click the `.exe`. It opens in its own
