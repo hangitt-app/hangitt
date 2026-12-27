@@ -3,7 +3,12 @@
 # Hangitt
 
 A small offline tool for documenting hanging-drop vapour-diffusion
-crystallization experiments in a 24-well plate (4 rows × 6 columns).
+crystallization experiments in a 24-well plate (4 rows × 6 columns) —
+for protein crystallography screens, from setting up the plate to
+scoring drops as crystals appear.
+
+**Version 1.1.0** — new: drop scoring with a photo timeline, a plate
+heatmap view, and exporting the chart with drop scores.
 
 ## Use it
 
@@ -27,8 +32,20 @@ crystallization experiments in a 24-well plate (4 rows × 6 columns).
 - Drop ratios can be copied from one row to another.
 - Text formatting for chemical formulae: bold, subscript, superscript,
   black/red colour and font size.
+- **Drop scoring:** click **Score drops**, pick a score (clear,
+  precipitate, phase separation, microcrystals, crystals, salt,
+  skin/other) and click wells — each click is recorded and autosaved
+  instantly, no Save button. Add a note and a photo to any observation;
+  photos are compressed automatically.
+- **Photo timeline:** every well keeps its dated observations
+  (Day 0, Day 3, Day 7…) with notes and photos, so you can watch a
+  drop change over time.
+- **Heatmap view:** see the whole plate coloured by drop score as of
+  any date, with counts per score.
 - Exports the plate chart as a 600 DPI widescreen JPEG/PDF for print,
-  A4 600 DPI, or a lossless PNG sized for Google Slides.
+  A4 600 DPI, or a lossless PNG sized for Google Slides. Tick
+  **Save with drop scores** in the export popup to include each well's
+  latest score, a legend and the scoring date on the chart.
 - Entries autosave locally; each plate can be saved and reopened as a
   readable JSON file. All data stays on your computer — the app makes
   no network requests.
