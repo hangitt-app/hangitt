@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use Hangitt in your work, please cite it as below."
+title: "Hangitt: an offline tool for documenting, scoring and optimising vapour-diffusion crystallisation plates"
+abstract: "Hangitt is a small offline tool for protein crystallography: documenting hanging-drop and sitting-drop vapour-diffusion plates (24, 48 and 96 wells), grouping wells that share a buffer, scoring drops with a photo timeline, building optimisation plates from hits, and exporting publication-quality plate charts."
+type: software
+authors:
+  - family-names: "Chowdhury"
+    given-names: "Bonodip"
+    orcid: "https://orcid.org/0009-0002-2475-5873"
+version: "1.2.0"
+date-released: "2026-12-29"
+license: MIT
+repository-code: "https://github.com/hangitt-app/hangitt"
+url: "https://hangitt-app.github.io/hangitt/"
+keywords:
+  - crystallisation
+  - hanging drop
+  - sitting drop
+  - vapour diffusion
+  - protein crystallography
+  - structural biology
+  - drop scoring
