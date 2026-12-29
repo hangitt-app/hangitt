@@ -1,8 +1,11 @@
 // Hangitt offline cache: makes the live web version work offline
-// after its first load. Only the app page and logo are cached;
-// experiment data stays in the browser's local storage / JSON files.
-const CACHE = 'hangitt-v1.2.0';
-const ASSETS = ['./', './index.html', './docs/logo.png'];
+// after its first load, including when installed on a phone.
+// Only the app page, manifest and icons are cached; experiment
+// data stays in the browser's local storage / JSON files.
+const CACHE = 'hangitt-v1.2.1-pwa';
+const ASSETS = ['./', './index.html', './manifest.webmanifest',
+  './icon-192.png', './icon-512.png', './icon-maskable-512.png',
+  './apple-touch-icon.png', './docs/logo.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

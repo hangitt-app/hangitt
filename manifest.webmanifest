@@ -1,0 +1,36 @@
+{
+  "name": "Hangitt — Crystallisation Plate Tool",
+  "short_name": "Hangitt",
+  "description": "Document hanging-drop and sitting-drop vapour-diffusion crystallisation plates offline: shared buffers, drop ratios, drop scoring with photos, optimisation from hits and 600 DPI chart export.",
+  "lang": "en",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#faf8f3",
+  "theme_color": "#1b2a4a",
+  "categories": [
+    "productivity",
+    "science"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

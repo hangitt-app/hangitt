@@ -31,6 +31,26 @@ one-line `A + B + C` form.
   open `Hangitt.app` (first time: right-click → Open), or simply
   open `Hangitt.html`.
 
+### Install on your phone
+
+Hangitt installs on Android and iPhone like a normal app — own
+icon, full-screen, works offline after installing. No app store,
+no account.
+
+- **Android (Chrome):** open https://hangitt-app.github.io/hangitt/
+  and press **Install app** in the footer (or Chrome menu →
+  **Install app / Add to Home screen**).
+- **iPhone / iPad (Safari):** open the same link in Safari, tap
+  **Share → Add to Home Screen → Add**. The **Install app** button
+  in the footer shows these steps.
+
+Your plates stay on your device. One thing to know: the installed
+app keeps its own autosave, separate from the browser tab, so a
+plate autosaved in the browser will not automatically appear in
+the installed app (or the other way round). Use **Save** to
+download the plate JSON and **Open** it in the other copy to move
+a plate between them.
+
 Your entries autosave on your own device and are never uploaded.
 Save each plate as a JSON file from within the tool — that is your
 permanent record. Plates saved with earlier versions open normally,
