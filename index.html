@@ -2441,7 +2441,7 @@ function openGuide(){
    "<li><b>Export PDF</b> wraps the same chart, at the chosen size, in a PDF. The setup date is printed as DD/MM/YYYY.</li>"+
    "<li>For <b>Google Slides</b>, choose <b>PNG for Google Slides (2048 × 1152)</b> in the size menu and export the PNG: Slides downsizes images over 2048 px and re-encodes JPEGs, softening text, so the lossless PNG at exactly 2048 × 1152 stays crisp. The 600 DPI JPEG is for print.</li>"+
    "<li><b>Save with drop scores</b> in the export popup draws each well's latest score as a coloured pill (code and label, e.g. <b>CR · Crystals</b>) on the chart, with a legend of the score colours present and <b>Scores as of</b> the latest observation date underneath the plate. It is ticked automatically when the plate has any scores and unticked when it has none; change it either way and Hangitt remembers your choice while the app stays open. Scored files get <b>_with-scores</b> in the file name, so they never overwrite the standard chart. Untick it for the standard chart, unchanged. It applies to every size — Widescreen, A4, PDF and the Google Slides PNG.</li></ul>"+
-   "<h3>Citing Hangitt</h3><ul><li>If Hangitt helped your work, please cite it: press <b>Cite Hangitt</b> in the footer for plain-text and BibTeX forms. Please cite the version you used.</li></ul>"+
+   "<h3>Citing Hangitt</h3><ul><li>If Hangitt helped your work, please cite it: press <b>Cite Hangitt</b> in the footer for plain-text and BibTeX forms. Please cite the version you used. DOI: 10.5281/zenodo.25753808 (all versions: 10.5281/zenodo.25753807).</li></ul>"+
    "<h3>Keyboard</h3><ul><li>With the plate focused: arrow keys move between wells, Enter edits, Delete clears the selection. Esc cancels copy/duplicate targeting or closes a popup, ⌘S saves, ⌘O opens. In the Score drops popup: 1–7 pick a score, 0 erases, arrows move, Enter applies.</li></ul>"+
    "</div><div class='modal-actions'><button class='btn primary' id='g-close'>Close</button></div>");
   $("g-close").addEventListener("click",closeModal);
@@ -4765,7 +4765,7 @@ $("btn-optimize").addEventListener("click",optimizeFromHits);
 /* ---------------- cite ---------------- */
 var APP_VERSION="1.2.0";
 function citationPlain(){
-  return "Chowdhury, B. (2026). Hangitt: an offline tool for documenting, scoring and optimising vapour-diffusion crystallisation plates (Version "+APP_VERSION+") [Software]. https://github.com/hangitt-app/hangitt";
+  return "Chowdhury, B. (2026). Hangitt: an offline tool for documenting, scoring and optimising vapour-diffusion crystallisation plates (Version "+APP_VERSION+") [Software]. https://doi.org/10.5281/zenodo.25753808";
 }
 function citationBibtex(){
   return "@software{chowdhury_hangitt_2026,\n"+
@@ -4775,7 +4775,8 @@ function citationBibtex(){
     "  year    = {2026},\n"+
     "  version = {"+APP_VERSION+"},\n"+
     "  url     = {https://github.com/hangitt-app/hangitt},\n"+
-    "  orcid   = {0009-0002-2475-5873}\n"+
+    "  orcid   = {0009-0002-2475-5873},\n"+
+    "  doi     = {10.5281/zenodo.25753808}\n"+
     "}";
 }
 function openCite(){
@@ -4784,7 +4785,7 @@ function openCite(){
     '<p>If Hangitt helped your work, please cite it. Copy either form:</p>'+
     '<div class="field"><label>Plain text</label><textarea id="cite-plain" rows="4" readonly style="width:100%">'+esc(citationPlain())+'</textarea></div>'+
     '<div class="field"><label>BibTeX</label><textarea id="cite-bibtex" rows="9" readonly style="width:100%;font-family:ui-monospace,Menlo,monospace;font-size:12.5px">'+esc(citationBibtex())+'</textarea></div>'+
-    '<p class="hint">Author ORCID: <a href="https://orcid.org/0009-0002-2475-5873" target="_blank" rel="noopener">0009-0002-2475-5873</a>. Please cite the version you used. A DOI will be added here when this version is published.</p>'+
+    '<p class="hint">Author ORCID: <a href="https://orcid.org/0009-0002-2475-5873" target="_blank" rel="noopener">0009-0002-2475-5873</a>. Please cite the version you used. DOI: 10.5281/zenodo.25753808 (all versions: 10.5281/zenodo.25753807).</p>'+
     '<div class="modal-actions"><button class="btn" id="cite-copy-plain">Copy plain text</button>'+
     '<button class="btn" id="cite-copy-bibtex">Copy BibTeX</button>'+
     '<button class="btn primary" id="cite-close">Close</button></div>');

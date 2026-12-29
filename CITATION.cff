@@ -8,6 +8,7 @@ authors:
     given-names: "Bonodip"
     orcid: "https://orcid.org/0009-0002-2475-5873"
 version: "1.2.0"
+doi: "10.5281/zenodo.25753808"
 date-released: "2026-12-29"
 license: MIT
 repository-code: "https://github.com/hangitt-app/hangitt"
