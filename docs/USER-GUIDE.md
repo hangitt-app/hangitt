@@ -22,6 +22,27 @@ https://github.com/hangitt-app/hangitt/releases
   above. Everything works offline; the live version needs one
   first load with network.
 
+## Install on your phone
+
+Hangitt installs on Android and iPhone like a normal app — own
+icon, full-screen, works offline after installing. No app store,
+no account.
+
+- **Android (Chrome):** open https://hangitt-app.github.io/hangitt/
+  and press **Install app** in the footer (or Chrome menu →
+  **Install app / Add to Home screen**), then confirm.
+- **iPhone / iPad (Safari):** open the same link in Safari, tap
+  the **Share** button, choose **Add to Home Screen**, then
+  **Add**. The **Install app** button in the footer shows these
+  steps. (Use Safari — other iPhone browsers cannot add it.)
+
+Your plates stay on your device and are never uploaded. Note: the
+installed app keeps its own autosave, separate from the browser
+tab — a plate autosaved in the browser will not automatically
+appear in the installed app, and the other way round. To move a
+plate, press **Save** to download its JSON file, then **Open**
+that file in the other copy.
+
 The app starts with a clearly labelled **example experiment** so
 you can see grouping, scoring and export immediately. Press **New**
 for a blank plate when you start real work. Your autosaved plate
