@@ -1,171 +1,210 @@
 # Hangitt — User Guide
 
-A local tool for documenting hanging-drop vapor-diffusion setups on a 24-well
-plate (rows A–D, columns 1–6). It runs entirely on your Mac: no internet, no
-account, and your experimental data is never uploaded anywhere.
+Hangitt is a local tool for documenting vapour-diffusion
+crystallisation plates — hanging drop and sitting drop, 24-, 48-
+and 96-well. It runs entirely on your computer: no account, and
+your experimental data is never uploaded anywhere.
+
+Live version: https://hangitt-app.github.io/hangitt/ — it works
+offline after its first load. Downloads:
+https://github.com/hangitt-app/hangitt/releases
 
 ## Starting the app
 
-Unzip **Hangitt-macOS.zip**, then double-click **Hangitt.app**. You can drag it into your Applications folder to keep it there.
+- **macOS:** unzip **Hangitt-macOS.zip**, then double-click
+  **Hangitt.app** (first time: right-click → Open, then confirm).
+  Or double-click **Hangitt.html** — the same application as a
+  single self-contained file.
+- **Windows:** unzip **Hangitt-Windows.zip** and double-click
+  **Hangitt.exe** (first launch: **More info → Run anyway**, once).
+  It opens in its own window.
+- **Any browser:** open `Hangitt.html`, or use the live version
+  above. Everything works offline; the live version needs one
+  first load with network.
 
-The first time, macOS may warn that the app is from an unidentified developer
-(it is a personal tool, not App Store software). Right-click (Control-click)
-the app and choose **Open**, then confirm. After that it opens normally.
+The app starts with a clearly labelled **example experiment** so
+you can see grouping, scoring and export immediately. Press **New**
+for a blank plate when you start real work. Your autosaved plate
+from an earlier version carries over when you update.
 
-If the .app ever refuses to open, double-click **Hangitt.html**
-instead — it is the same application as a single self-contained file. On
-Windows or Linux, use the .html file: it runs in any modern browser, offline.
+## Recording a plate
 
-The app opens in your default browser window. Everything works offline.
+1. Choose the **Plate** type above the plate: hanging drop 24,
+   sitting drop 24 / 48 / 96, or hanging drop 96. Switching keeps
+   wells with the same ID and asks first if the plate has content;
+   your reservoir volume is not changed for you (typical values:
+   500 µL for 24-well, 200 µL for 48-well, 80 µL for 96-well).
+2. Fill in the experiment header: protein, concentration, protein
+   buffer, setup date, additives, temperature, reservoir volume,
+   experiment ID and notes. This appears on the exported chart.
+3. Click any well and type its buffer condition in the editor —
+   one component per line (press Enter between components), with
+   concentration and pH. In an **ungrouped** well the components
+   stay stacked one per line, with no plus signs, on the plate and
+   in every export. In a **grouped** lane the shared buffer is
+   written once on one line with **+** signs between components:
+   **2 M NaCl + 0.1 M MES, pH 6.5 + 25% PEG 3350**. You do not need
+   to type the plus signs yourself.
+4. Set protein and reservoir volumes per well; the drop ratio is
+   calculated for you and shown unreduced (2:2 stays 2:2).
+5. Double-click a well (or press Enter) for the detailed editor;
+   right-click for copy, duplicate, group and clear actions.
 
-## First run
+## Drops per well
 
-The app starts with a clearly labelled **example experiment** so you can see
-grouping and export immediately: wells A1 and A2 are grouped under one shared
-buffer (0.2 M Li2SO4 / 0.1 M HEPES pH 7.5 / 25% PEG 3350) with drop ratios
-1:1 and 2:1. Press **New** for a blank plate when you start real work.
+**Drops per well** (1–3, above the plate) is for several drops on
+one coverslip or in one sitting-drop well. Each drop has its own
+protein:reservoir volumes in the editor, shows in the well as e.g.
+**2:2 · 1:2 · 2:1**, and is scored separately: in the Score drops
+popup, choose **Drop 1 / 2 / 3** before clicking wells.
 
-## Recording an experiment
+## Grouping wells that share a buffer
 
-1. Fill in the **Experiment** panel: protein name, protein concentration,
-   protein buffer, setup date, additives, temperature, reservoir volume,
-   experiment ID and notes. The metadata appears on the exported chart.
-2. Click any well to select it. The **Well editor** on the right edits that
-   well: buffer/reservoir condition (one component per line, with
-   concentrations and pH), protein volume (µL), reservoir volume (µL), and
-   optional well notes. The drop ratio is calculated automatically.
-3. Double-click a well (or press Enter) for the larger detailed editor.
-4. Long buffer conditions show a shortened preview on the plate; click the
-   well to read or edit the full text.
+Use grouping when adjacent wells share one reservoir condition but
+differ in drop ratio — for example A1 at 1 µL + 1 µL and A2 at
+2 µL + 1 µL.
 
-## Grouping wells (shared buffer, individual ratios)
-
-Use grouping when adjacent wells share one reservoir condition but differ in
-drop ratio — for example A1 at 1 µL + 1 µL and A2 at 2 µL + 1 µL.
-
-1. Select the wells: click the first, then **⌘-click** (or Ctrl-click) the
-   others. **⇧-click** selects a range. Grouped wells must be adjacent
-   (touching horizontally or vertically, forming one connected block).
-2. Click **Group selected wells**.
-3. Grouped wells get a sage tint, a left bar and a "Group N" badge. They
-   remain separate wells with their own identifiers and drop ratios.
-4. Editing the buffer of any well in the group updates the whole group.
-   Editing a well's protein/reservoir volumes changes only that well.
-5. **Ungroup** dissolves the group; each well keeps its own copy of the
-   buffer and can then be edited independently.
-
-## Other well operations
-
-- **Right-click** a well for a context menu: edit, copy buffer, paste buffer,
-  copy buffer to…, duplicate well to…, clear, group/ungroup.
-- **Copy buffer to… / Duplicate well to…**: click the button, then click the
-  target well. Press Esc to cancel. Duplicate copies buffer, volumes and
-  notes; the target stays ungrouped unless you group it yourself.
-- **Clear selected** empties the selected wells (undoable).
-- **Undo / Redo**: ⌘Z and ⇧⌘Z cover every change, including grouping.
-- **Keyboard**: arrow keys move between wells, Enter opens the detailed
-  editor, ⌘S saves, Esc cancels/deselects.
-
-## Saving and reopening
-
-- The app **autosaves** to this browser's local storage after every change,
-  so closing and reopening restores your last experiment.
-- **Save / Save As…** downloads a readable **JSON** file containing the whole
-  experiment (header, all 24 wells, groups, ratios). Keep these with your lab
-  records — one file per plate.
-- **Open…** loads a previously saved JSON experiment.
-- **New** starts a blank plate (it asks before discarding unsaved work).
-
-Note: autosave lives in the browser you opened the app with. The JSON file is
-your durable record — save one for every plate you set up.
+1. Select the wells: click the first, then **⌘-click** (or
+   Ctrl-click) the others; **⇧-click** selects a range. On a phone
+   or tablet, press **Select multiple** above the plate and tap
+   the wells. Grouped wells must be adjacent (one connected block).
+2. Click **Group selected wells**. Grouped wells get a tint, a left
+   bar and a "Group N" badge; they remain separate wells with their
+   own identifiers and drop ratios.
+3. Editing the buffer of any well in the group updates the whole
+   group. Editing a well's drop volumes changes only that well —
+   unless you tick **Keep same drop ratio for group**, which keeps
+   one drop set for the whole group.
+4. **Ungroup** dissolves the group; each well keeps its own copy of
+   the buffer.
+5. To reuse one row's drop ratios in another row, right-click any
+   well in the source row and choose **Copy drop ratios of row A**,
+   then right-click a well in the target row and choose **Paste
+   drop ratios to row C**. Only the drop volumes change.
 
 ## Text formatting
 
-Select text in a buffer condition, notes field or metadata value, then use
-the Format buttons: **Bold**, **Subscript**, **Superscript**, **Black**, **Red** and a
-**Size** menu (75%, 100%, 125%, 150%). For example, write Na2SO4, select the 2 and the 4, and apply
-Subscript. Formatting shows on the plate and in the export, and is saved in
-the JSON file. Notes are blank by default; the exported setup date is shown
+Select text in a buffer condition, notes field or metadata value,
+then use the Format buttons: **Bold**, **Subscript**,
+**Superscript**, **Black**, **Red** and a **Size** menu (75%,
+100%, 125%, 150%). Ordinary characters are safe: typing **~25%**,
+**10^6** or **\*\*** as plain text stays plain text. Formatting
+shows on the plate and in the export, and is saved in the JSON
+file. Notes are blank by default; the exported setup date is shown
 as DD/MM/YYYY.
 
-## Scoring drops and the photo timeline
+## Scoring drops, photo timeline, heatmap
 
-Hangitt follows the plate after setup day. Click **Score drops** to open
-the scoring popup — everything scoring-related lives there, so the side
-panel stays short.
+Click **Score drops** to open the scoring popup — everything
+scoring-related lives there, so the side panel stays short.
 
-1. Check the **date** at the top of the popup (today by default; it is
-   remembered while you work).
-2. Pick a **score** from the palette: Clear, Precipitate, Phase
-   separation, Microcrystals, Crystals, Salt crystals, or Skin/other.
-3. **Click wells** in the popup's plate grid. Each click records that
-   score for that well on that date and **autosaves instantly** — there
-   is no Save button. Score the whole plate by clicking well after well;
-   switch the palette score whenever the next drop looks different.
-   The counter shows how many of the 24 wells are scored.
+1. Check the **date** (today by default) and, with several drops
+   per well, the **Drop** selector.
+2. Pick a **score**: Clear, Precipitate, Phase separation,
+   Microcrystals, Crystals, Salt crystals, or Skin/other.
+3. **Click wells** one after another. Each click records that score
+   for that date and **autosaves instantly** — there is no Save
+   button. The counter shows progress (e.g. n / 24 scored).
 4. Clicking a well again with a different score updates that day's
-   observation (no duplicates). Clicking with the same score again, or
-   using **Erase**, removes it.
-5. Keyboard: keys **1–7** choose a score, arrow keys move between
-   wells, **Enter** applies the score.
+   observation. Clicking with the same score again removes it —
+   unless it has a note or photo, which are protected from an
+   accidental second click; use **Erase** or Delete for those.
+5. Keyboard: **1–7** choose a score, **0** erases, arrow keys move
+   between wells, **Enter** applies. Undo (⌘Z) reverses each click.
 
-### Notes and photos
+Click a scored well's chip or timeline entry to add a **note**
+(autosaves as you type) or a **photo** (camera or photo library on
+a phone; photos are compressed automatically). The selected well's
+**timeline** lists dated observations with Day N from the setup
+date. Tick **Heatmap as of** to colour the whole plate by latest
+score on or before a date, with counts per score.
 
-Click a scored well's chip (or its entry in the timeline) to open that
-observation: type a **note** (it autosaves as you type), **add a photo**
-— on a phone this opens the camera; photos are compressed automatically
-so files stay small — or change the date/score. Everything autosaves;
-close the popup when done.
+## Protein budget and pipetting sheet
 
-### Timeline and heatmap
+The **protein budget** line above the plate totals protein µL
+(and mg, when the concentration is in mg/mL), reservoir µL and
+drops, live as you edit. **Pipetting sheet** lists every well's
+buffer, reservoir and drop volumes with totals — copy as CSV,
+download, or print. Check it before you pipette.
 
-The popup shows the selected well's **timeline**: dated observations
-with Day N counted from the setup date, score, note and photo. Turn on
-the **heatmap** to colour the whole plate by each well's latest score
-as of a chosen date, with counts per score; turn it off to return to
-the normal plate. The latest score also appears as a small chip in each
-well on the main plate, and the side panel shows the selected well's
-latest score with an **Observations** button that opens the popup.
+## Optimize from my hits
 
-Observations and photos are saved inside the experiment JSON file and
-in autosave, and scoring is undoable like every other change. Older
-JSON files without observations open normally.
+Score the plate first. **Optimize from my hits** finds wells whose
+latest score is Crystals or Microcrystals and builds a new plate:
+one row per hit, buffer concentrations scaled across the columns
+(×0.8–×1.3 on a 24-well plate; pH and PEG numbers are not scaled).
+With a single hit, the rows also shift pH by −0.5, −0.25, 0 and
++0.25. Well notes record the source hit and factor. It asks before
+replacing the current plate — save the scored plate as JSON first.
+The pipetting sheet for the new plate is one click away.
 
-## Exporting the setup chart
+## What next?
 
-For Google Slides, choose **PNG for Google Slides (2048 × 1152)** in the
-export menu. Slides downsizes inserted images larger than 2048 px and
-re-encodes JPEGs, which softens text; the lossless PNG goes in untouched.
-The 600 DPI JPEG/PDF exports are for print.
+**What next?** summarises the latest scores and explains, in plain
+language, what precipitate / clear / phase separation /
+microcrystals / crystals / salt / skin usually suggest for protein
+concentration, drop ratio, temperature, additives and seeding —
+and why. Treat it as suggestions to think with, not instructions.
 
-To reuse a row's drop ratios, right-click a well in that row and choose
-**Copy drop ratios of row X**, then right-click a well in the target row
-and choose **Paste drop ratios to row Y**. Only the six drop volumes
-change; buffers and groups are untouched, and it is undoable.
+## Methods / PDB text
 
+**Methods / PDB text** writes a manuscript Methods paragraph and
+PDB deposition fields (method, pH, temperature in kelvin, details)
+from your best crystal well (or the selected well), pulling in
+buffer, pH, temperature, ratio and concentration. Copy or download
+as text. Missing values are shown as [not recorded] — check before
+use, and never submit text you have not read.
 
-- The default export is **Widescreen 16:9 at 600 DPI** (10 × 5.63 in,
-  6000 × 3375 px) — sized for a PowerPoint slide and sharp when zoomed.
-  **A4 600 DPI** landscape (7016 × 4961 px) and portrait (4961 × 7016 px)
-  are also available in the size menu. The 600 × 600 dpi density is written
-  into the JPEG's JFIF metadata.
-- **Export PDF** produces the same chart as a PDF at the chosen page size.
-- Tick **Save with drop scores** in the export popup to include each
-  well's latest score on the chart, with a legend and "Scores as of"
-  date. It is ticked automatically when the plate has scores; untick
-  it for the clean setup chart. Scored exports get a `_with-scores`
-  filename suffix so they do not overwrite the clean chart.
-- Each lane shows well IDs on top, the shared buffer once in the middle, and
-  the drop pair (protein : reservoir, µL) at the bottom, with barriers
-  between wells.
+## Saving and reopening
 
-The exported file is named from the experiment ID / protein name and setup
-date, and downloads to your usual Downloads folder (or wherever your browser
-saves files).
+- Work **autosaves** on this device as you type and is restored
+  when you reopen the tool. Nothing is uploaded.
+- **Save / Save As** downloads a readable **JSON** file with the
+  whole experiment (header, wells, groups, drops, observations,
+  photos). Keep one JSON per physical plate, named with the
+  experiment ID. **Open** loads one back; older Hangitt files open
+  normally. **New** starts a blank plate dated today.
+- Undo/redo: ⌘Z and ⇧⌘Z, covering every change, observations
+  included.
+- If autosave storage fills up with photos, Hangitt warns you and
+  keeps the plate data — press **Save** for the full JSON with
+  photos. Autosave lives in the browser/app you opened; the JSON
+  file is your durable record.
+
+## Exporting the chart
+
+- Default: **Widescreen 16:9 at 600 DPI** (10 × 5.63 in,
+  6000 × 3375 px JPEG, or PDF of the same physical size) — sized
+  for a slide and sharp when zoomed.
+- **A4 600 DPI** landscape (7016 × 4961 px) and portrait
+  (4961 × 7016 px) are in the size menu; A4 gives 96-well plates
+  more room.
+- For **Google Slides**, choose **PNG for Google Slides
+  (2048 × 1152)**: Slides downsizes images over 2048 px and
+  re-encodes JPEGs, softening text; the lossless PNG stays crisp.
+- Tick **Save with drop scores** in the export popup to include
+  each well's latest score (per drop) as a coloured pill, with a
+  legend and "Scores as of" date. Untick for the clean setup chart.
+- Each lane shows well IDs on top, the shared buffer once in the
+  middle, and drop pairs at the bottom, with barriers between
+  wells. The chart has no title block and no footer.
+
+## Citing Hangitt
+
+If Hangitt helped your work, please cite it. Press **Cite Hangitt**
+in the footer for plain-text and BibTeX forms, or use:
+
+> Chowdhury, B. (2026). *Hangitt: an offline tool for documenting,
+> scoring and optimising vapour-diffusion crystallisation plates*
+> (Version 1.2.0) [Software]. https://github.com/hangitt-app/hangitt
+
+Author ORCID: 0009-0002-2475-5873. Please cite the version you used.
 
 ## Good practice
 
 - One JSON file per physical plate, named with the experiment ID.
-- Export the JPEG when you set the plate up and keep it with the JSON; the
-  chart is what you read at the microscope, the JSON is what you reopen to
-  edit or repeat the screen.
+- Export the chart when you set the plate up and keep it with the
+  JSON; the chart is what you read at the microscope, the JSON is
+  what you reopen to edit or repeat the screen.
+- Score on the day you look, even if the score is Clear — the
+  timeline is only useful if the early days are in it.
