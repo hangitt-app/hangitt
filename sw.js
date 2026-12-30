@@ -2,7 +2,7 @@
 // after its first load, including when installed on a phone.
 // Only the app page, manifest and icons are cached; experiment
 // data stays in the browser's local storage / JSON files.
-const CACHE = 'hangitt-v1.2.1-pwa';
+const CACHE = 'hangitt-v1.2.1';
 const ASSETS = ['./', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png',
   './apple-touch-icon.png', './docs/logo.png'];

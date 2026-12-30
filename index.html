@@ -408,6 +408,7 @@
   .score-well-note{border:none;border-top:1px solid var(--line);background:rgba(255,255,255,.65);
     font-size:11px;font-weight:650;color:var(--brass-dark);min-height:36px;padding:5px 6px;width:100%}
   .score-well-note:hover{background:#f4f1e8}
+  .score-swipe-hint{display:none;font-size:12px;font-weight:650;color:var(--brass-dark);margin:0 0 8px}
   .score-hint{font-size:12px;color:var(--ink2);margin:12px 0 0;line-height:1.6}
   .score-hint kbd{font:11px ui-monospace,Menlo,monospace;background:#fff;border:1px solid var(--line2);
     border-bottom-width:2px;border-radius:4px;padding:1px 5px}
@@ -464,7 +465,6 @@
     .modal.score-modal{position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;
       border-radius:0;border:none;padding:0 12px 178px}
     .modal.score-modal .score-head{padding-top:16px}
-    .score-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
     .score-well-main{min-height:92px;padding:10px}
     .score-well-note{min-height:44px;font-size:12px}
     .score-palette{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:95;margin:0;
@@ -479,6 +479,258 @@
     .field input,.field textarea,.field select,.score-controls input,.heatmap-row input[type="date"]{font-size:16px}
   }
 
+  /* ================================================================
+     PHONE TEST BUILD: swipeable plate, tap-well-first scoring sheet.
+     Everything plate-related below is <=640px only; desktop layout
+     and the canvas export are unchanged.
+     ================================================================ */
+  .plate-swipe-hint{display:none}
+  .plate-scroll-wrap{position:relative}
+  /* Observation sheet: dropdown panel on desktop, bottom sheet on phone */
+  .obs-sheet-back{position:fixed;inset:0;background:rgba(28,43,58,.34);z-index:85;
+    display:none;align-items:flex-start;justify-content:center;padding:9vh 16px 16px}
+  .obs-sheet-back.show{display:flex}
+  .obs-sheet{background:var(--panel);border:1px solid var(--line2);border-radius:14px;
+    width:100%;max-width:440px;max-height:calc(100dvh - 12vh);overflow:auto;
+    padding:16px 16px 14px;box-shadow:0 22px 60px rgba(28,43,58,.38);
+    animation:sheet-in .22s cubic-bezier(.2,.9,.3,1)}
+  @keyframes sheet-in{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.obs-sheet{animation:none}}
+  .obs-sheet-grab{display:none}
+  .obs-sheet-head{display:flex;align-items:flex-start;gap:10px}
+  .obs-sheet-head h2{margin:0;font-size:20px;line-height:1.2}
+  .obs-sheet-date{font-size:12.5px;font-weight:650;color:var(--brass-dark);margin-top:2px}
+  .obs-sheet-close{margin-left:auto;flex:none;width:44px;height:44px;border-radius:999px;
+    border:1px solid var(--line2);background:#fff;font-size:17px;line-height:1;color:var(--ink2)}
+  .obs-sheet-buf{font-size:13px;line-height:1.5;color:var(--ink2);margin:6px 0 12px;
+    overflow-wrap:normal;word-break:normal}
+  .obs-sheet-drops{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+  .obs-sheet-drops .palette-btn{min-height:44px}
+  .obs-options{display:flex;flex-direction:column;gap:7px}
+  .obs-option{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;
+    padding:10px 13px;background:#fff;border:1.5px solid var(--line2);border-radius:10px;
+    text-align:left;font-size:16px;color:var(--ink);
+    transition:background .12s,border-color .12s,transform .07s}
+  .obs-option:active{transform:scale(.985);background:#f4f1e8}
+  .obs-option i{width:15px;height:15px;border-radius:50%;flex:none}
+  .obs-option .obs-code{font:700 13px ui-monospace,"SF Mono",Menlo,monospace;
+    color:var(--ink2);width:27px;flex:none}
+  .obs-option .obs-label{flex:1;font-weight:600}
+  .obs-option .obs-tick{color:var(--sage);font-weight:900;font-size:18px;flex:none}
+  .obs-option.current{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .obs-option.erase{color:var(--danger)}
+  .obs-option.erase .obs-label{font-weight:600}
+  .obs-option.erase small{display:block;font-size:12px;color:var(--ink2);font-weight:500}
+  .obs-option:disabled{opacity:.42;cursor:default}
+  .obs-option:disabled:active{transform:none;background:#fff}
+  .obs-sheet-actions{display:flex;gap:8px;margin-top:12px}
+  .obs-sheet-actions .btn{flex:1;min-height:50px;font-size:14.5px}
+  .obs-sheet-actions .btn:disabled{opacity:.45}
+  .score-well-main:active{background:#f4f1e8}
+
+  @media (max-width:640px){
+    .wrap{padding:10px max(10px,env(safe-area-inset-left,0px))
+      calc(24px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-right,0px))}
+    /* toolbar wraps with full-size touch targets */
+    .toolbar{gap:7px}
+    .brand{border-right:none;padding-right:0;margin-right:0}
+    .toolbar .group{flex:1 1 auto}
+    .btn{min-height:44px;padding:8px 13px}
+    .btn.small{min-height:44px;padding:8px 12px;font-size:13px}
+    select.btn{min-height:44px;font-size:16px;max-width:100%}
+    #export-format{flex:1 1 100%}
+    .fmt-btn{min-height:44px;min-width:44px}
+    .fmt-size-select{min-height:44px;font-size:16px}
+    /* header / metadata stack in one column, 16px fields (no iOS zoom) */
+    .header-title-row{flex-direction:column;align-items:flex-start;gap:6px}
+    .header-id{margin-left:0;text-align:left}
+    .header-id input{text-align:left;font-size:16px}
+    .header-grid{grid-template-columns:1fr}
+    .hcell{padding:9px 0 11px}
+    .hcell:nth-child(even){border-left:none;padding-left:0}
+    .hcell.div{border-left:none;padding-left:0}
+    .hcell + .hcell{border-top:1px solid var(--line)}
+    .hcell input,.hcell textarea,.hcell .rich,.hcell .suffix{font-size:16px}
+    .field input,.field textarea,.field select{font-size:16px;min-height:44px}
+    .inspector .field input{font-size:16px}
+    /* plate tools */
+    .plate-tools{gap:7px}
+    .plate-tools select.btn{font-size:16px;flex:1 1 170px;min-width:0}
+    #plate-type{flex:1 1 calc(100% - 52px)}
+    /* column layout must stretch, not shrink-to-fit the wide plate,
+       or the whole page (not the plate) scrolls sideways */
+    .main{align-items:stretch}
+    .plate-panel{min-width:0;width:100%}
+    .plate-scroll-wrap{max-width:calc(100% + 20px)}
+    .plate-scroll{max-width:100%}
+    /* ---- swipeable plate: cells keep a readable minimum width ---- */
+    .plate-swipe-hint{display:block;margin:0 0 7px;font-size:12.5px;font-weight:650;
+      color:var(--brass-dark);text-align:right}
+    .plate-swipe-hint[hidden]{display:none}
+    .plate-scroll-wrap{margin:0 -10px}
+    .plate-scroll{overflow-x:auto;overflow-y:hidden;padding:2px 10px 10px;
+      -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+      scroll-snap-type:x proximity;scrollbar-width:thin}
+    /* soft edge fade + shadow so the cut-off wells read as "more this way" */
+    .plate-scroll-wrap[data-cols="8"]::before,.plate-scroll-wrap[data-cols="12"]::before,
+    .plate-scroll-wrap[data-cols="8"]::after,.plate-scroll-wrap[data-cols="12"]::after{
+      content:"";position:absolute;top:0;bottom:0;width:26px;z-index:5;pointer-events:none}
+    .plate-scroll-wrap[data-cols="8"]::before,.plate-scroll-wrap[data-cols="12"]::before{
+      left:0;background:linear-gradient(to right,rgba(253,252,249,.92),rgba(253,252,249,0))}
+    .plate-scroll-wrap[data-cols="8"]::after,.plate-scroll-wrap[data-cols="12"]::after{
+      right:0;background:linear-gradient(to left,rgba(253,252,249,.96),rgba(253,252,249,0));
+      box-shadow:inset -10px 0 14px -10px rgba(28,43,58,.35)}
+    #plate[data-cols="6"]{min-width:0}
+    #plate[data-cols="8"]{min-width:calc(8*104px + 7*6px)}
+    #plate[data-cols="12"]{min-width:calc(12*96px + 11*4px)}
+    .well{scroll-snap-align:start;scroll-margin-left:10px;
+      transition:border-color .15s,box-shadow .15s,background .15s,transform .07s}
+    .well:active{transform:scale(.99)}
+    /* readable buffer text that wraps by words, never letter stacks */
+    .well-buffer,#plate[data-cols="8"] .well-buffer,#plate[data-cols="12"] .well-buffer{
+      font-size:13.5px;line-height:1.42;overflow-wrap:normal;word-break:normal;hyphens:none}
+    .well-notes,#plate[data-cols="12"] .well-notes{font-size:11.5px;
+      overflow-wrap:normal;word-break:normal}
+    .group-band .gtext,#plate[data-cols="8"] .group-band .gtext,
+    #plate[data-cols="12"] .group-band .gtext{
+      font-size:14px;line-height:1.42;overflow-wrap:normal;word-break:normal}
+    .group-band,#plate[data-cols="12"] .group-band{gap:8px;margin:8px 10px;padding:10px 8px}
+    .group-band .garrow,#plate[data-cols="12"] .group-band .garrow{font-size:16px}
+    .group-ref{font-size:12px;min-height:44px}
+    #plate[data-cols="12"] .well{min-height:140px;padding:9px 9px}
+    #plate[data-cols="8"] .well{min-height:152px;padding:10px}
+    #plate[data-cols="12"] .well-id{font-size:12px}
+    #plate[data-cols="12"] .well-ratio{font-size:13.5px}
+    .well-ratio{font-size:14px}
+    /* cells are wide enough again for the score chip text (24-well keeps the dot) */
+    .well-top .score-chip{font-size:9.5px;padding:1px 6px 1px 5px;gap:4px}
+    .well-top .score-chip i{width:7px;height:7px}
+    #plate[data-cols="6"] .well-top .score-chip{font-size:0;padding:3px 5px;gap:0}
+    #plate[data-cols="6"] .well-top .score-chip i{width:9px;height:9px}
+    /* 24-well cells fit the screen (~54px), so a long word must break
+       rather than clip; 48/96 cells are wide enough for normal wrap */
+    #plate[data-cols="6"] .well-buffer,#plate[data-cols="6"] .well-notes{
+      overflow-wrap:break-word}
+    /* inspector below the plate, footer reachable */
+    .inspector{width:100%;position:static;padding:14px 12px 16px}
+    .insp-actions .btn{min-height:48px}
+    .app-footer{padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+    .app-footer .btn{min-height:44px}
+    /* scoring popup: no pinned palette any more — tap a well instead */
+    .modal.score-modal{padding:0 12px calc(20px + env(safe-area-inset-bottom,0px))}
+    #score-palette{display:none}
+    /* PHONE4: scoring grid keeps the plate shape (24=6, 48=8, 96=12
+       columns) with readable cells; swipe sideways like the plate. */
+    .score-grid{grid-template-columns:repeat(var(--score-cols,6),76px)!important;
+      overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+      scroll-snap-type:x proximity;padding:2px 2px 10px;max-width:100%}
+    .score-well{scroll-snap-align:start}
+    .score-swipe-hint{display:block!important}
+    .score-well-id{font-size:15px}
+    .score-well-buf{font-size:11.5px;overflow-wrap:normal;word-break:normal}
+    .heatmap-row label{min-height:44px}
+    .heatmap-row input[type="date"]{min-height:44px;font-size:16px}
+    .drop-selector .palette-btn{min-height:44px}
+    /* observation bottom sheet */
+    .obs-sheet-back{align-items:flex-end;padding:0}
+    .obs-sheet{max-width:none;border-radius:18px 18px 0 0;border-bottom:none;
+      max-height:90dvh;padding:8px 16px calc(14px + env(safe-area-inset-bottom,0px));
+      animation:sheet-up .24s cubic-bezier(.2,.9,.3,1)}
+    @keyframes sheet-up{from{transform:translateY(48px);opacity:.4}to{transform:none;opacity:1}}
+    .obs-sheet-grab{display:block;width:42px;height:5px;border-radius:3px;
+      background:var(--line2);margin:2px auto 10px}
+    .obs-option{min-height:58px}
+  }
+
+
+  /* PHONE2: 75% plate text is the new 100% (normal), PC + mobile.
+     Size menu stays relative: 75/100/125/150% of this new normal
+     (= 56/75/94/112.5% of the old sizes). */
+  .well-buffer{font-size:13.9px}
+  .group-band .gtext{font-size:14.6px}
+  .well-ratio{font-size:13.5px}
+  .well-id{font-size:10.5px}
+  .well-notes{font-size:9.5px}
+  .group-ref{font-size:9px}
+  #plate[data-cols="8"] .well-buffer{font-size:11.3px}
+  #plate[data-cols="8"] .group-band .gtext{font-size:10.5px}
+  #plate[data-cols="12"] .well-buffer{font-size:8.6px}
+  #plate[data-cols="12"] .group-band .gtext{font-size:8.3px}
+  #plate[data-cols="12"] .well-id{font-size:8.5px}
+  #plate[data-cols="12"] .well-ratio{font-size:9.5px}
+  #plate[data-cols="12"] .well-notes{font-size:8px}
+  /* never break short words mid-word */
+  .well-buffer,.well-notes,.group-band .gtext{overflow-wrap:break-word;word-break:normal;hyphens:none}
+  .well.empty .well-buffer{white-space:nowrap}
+  /* long-press menu + grouping bar */
+  .well.longpressing{box-shadow:0 0 0 3px var(--brass);transform:scale(.985)}
+  .well{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:pan-x pan-y}
+  .group-bar{display:none;gap:8px;align-items:center;margin:0 0 10px;padding:9px 10px;
+    background:#f7efdb;border:1px solid #e3d5ae;border-radius:8px;font-size:13px;font-weight:650}
+  .group-bar.show{display:flex}
+  .group-bar .btn{min-height:44px;flex:1}
+  .group-bar .gb-count{flex:none;color:var(--brass-dark)}
+  .photo-fallback{display:flex;align-items:center;justify-content:center;min-height:96px;
+    background:#f4f1e8;color:var(--ink2);font-size:13px;text-align:center;padding:14px;border-radius:6px}
+  .obs-thumb img{width:100%;max-width:220px;height:auto;max-height:180px;object-fit:contain;background:#111}
+  @media (max-width:640px){
+    .well-buffer,#plate[data-cols="8"] .well-buffer,#plate[data-cols="12"] .well-buffer{font-size:11px;line-height:1.42}
+    .group-band .gtext,#plate[data-cols="8"] .group-band .gtext,
+    #plate[data-cols="12"] .group-band .gtext{font-size:11.5px;line-height:1.42}
+    .well-ratio{font-size:11px}
+    #plate[data-cols="12"] .well-ratio{font-size:10.5px}
+    .well-id{font-size:9.5px}
+    #plate[data-cols="6"] .well-buffer,#plate[data-cols="6"] .well-notes{overflow-wrap:break-word;word-break:normal}
+    #plate[data-cols="6"]{min-width:0}
+    .group-bar{position:fixed;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:65;
+      box-shadow:0 8px 24px rgba(28,43,58,.28)}
+    .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+    .ctx{min-width:min(320px,92vw);max-width:94vw;max-height:86dvh;overflow:auto;padding:8px}
+    .ctx button{min-height:52px;font-size:16px;padding:12px 14px;border-radius:8px}
+    .ctx .ctx-title{font-size:12px;padding:8px 14px 5px}
+  }
+
+  /* PHONE3: proper capped boxes — buffer scrolls inside, rows uniform */
+  .lane{grid-template-rows:24px 88px 30px}
+  .well{min-height:0;height:100%;overflow:hidden}
+  .well-middle{flex:1 1 auto;min-height:0;margin:0;padding:5px 1px;
+    display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;
+    overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;touch-action:pan-y}
+  .well-buffer{margin:auto 0;overflow-wrap:normal;word-break:normal;hyphens:none}
+  .well>.well-notes{flex:1 1 auto;min-height:0;overflow-y:auto;
+    overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y}
+  .group-band{align-self:stretch;height:88px;box-sizing:border-box;margin:0 8px}
+  .group-band .gtext{max-height:100%;overflow-y:auto;overflow-x:hidden;
+    overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;touch-action:pan-y;overflow-wrap:normal;word-break:normal}
+  .well-middle::-webkit-scrollbar,.group-band .gtext::-webkit-scrollbar{width:4px}
+  .well-middle::-webkit-scrollbar-thumb,.group-band .gtext::-webkit-scrollbar-thumb{
+    background:rgba(122,106,72,.45);border-radius:2px}
+  /* autocomplete chips */
+  .ac-chips{display:none;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
+  .ac-chips.show{display:flex}
+  .ac-chip{border:1px solid #d9c48f;background:#fbf4df;color:#5c4a16;
+    border-radius:999px;padding:7px 12px;font-size:14px;font-weight:650;
+    min-height:38px;cursor:pointer}
+  .ac-chip:active{background:#f3e5bd}
+  @media (max-width:640px){
+    .lane{grid-template-rows:22px 78px 28px;margin-bottom:10px}
+    .well,#plate[data-cols="8"] .well,#plate[data-cols="12"] .well{min-height:0;padding:5px 6px}
+    #plate[data-cols="6"]{min-width:calc(6*76px + 5*5px)}
+    .plate-scroll-wrap[data-cols="6"]::before,.plate-scroll-wrap[data-cols="6"]::after{
+      content:"";position:absolute;top:0;bottom:0;width:26px;z-index:5;pointer-events:none}
+    .plate-scroll-wrap[data-cols="6"]::after{right:0;
+      background:linear-gradient(to left,rgba(253,252,249,.96),rgba(253,252,249,0));
+      box-shadow:inset -10px 0 14px -10px rgba(28,43,58,.35)}
+    .group-band{height:78px;gap:2px;margin:0 2px;padding:6px 4px}
+    .group-band .garrow{display:none}
+    /* compact long-press menu */
+    .ctx{min-width:min(230px,92vw);max-width:min(300px,94vw);padding:4px;border-radius:10px}
+    .ctx button{min-height:40px;font-size:14.5px;padding:8px 10px;border-radius:6px}
+    .ctx .sep{margin:3px 6px}
+    .ctx .ctx-title{font-size:11px;padding:4px 10px 2px}
+  }
 </style>
 </head>
 <body>
@@ -594,7 +846,13 @@
         <button type="button" class="btn small" id="btn-methods" title="Methods and PDB deposition text from a hit well">Methods / PDB text</button>
       </div>
       <div class="budget-line" id="budget-line" aria-live="polite"></div>
-      <div id="plate" aria-label="Wells A1 to D6"></div>
+      <p class="plate-swipe-hint" id="plate-swipe-hint" hidden>Swipe sideways to see all wells &rarr;</p>
+      <div class="group-bar" id="group-bar" role="toolbar" aria-label="Grouping"><span class="gb-count" id="gb-count"></span><button type="button" class="btn primary" id="gb-group">Group wells</button><button type="button" class="btn" id="gb-ungroup">Ungroup</button><button type="button" class="btn" id="gb-done">Done</button></div>
+      <div class="plate-scroll-wrap" id="plate-scroll-wrap">
+        <div class="plate-scroll" id="plate-scroll">
+          <div id="plate" aria-label="Wells A1 to D6"></div>
+        </div>
+      </div>
     </section>
 
     <aside class="panel inspector" aria-label="Well editor">
@@ -660,7 +918,9 @@
 <div class="ctx" id="ctx" role="menu"></div>
 <div class="modal-back" id="modal-back"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
 <div class="modal-back obs-editor-back" id="obs-editor-back"><div class="modal obs-editor" id="obs-editor" role="dialog" aria-modal="true"></div></div>
-<input type="file" id="obs-photo-file" accept="image/*" hidden>
+<div class="obs-sheet-back" id="obs-sheet-back"><div class="obs-sheet" id="obs-sheet" role="dialog" aria-modal="true" aria-labelledby="obs-sheet-title"></div></div>
+<input type="file" id="obs-photo-file" accept="image/*,.heic,.heif" hidden>
+<input type="file" id="obs-photo-camera" accept="image/*" capture="environment" hidden>
 <div class="toast" id="toast" role="status"></div>
 <input type="file" id="file-open" accept=".json,application/json" hidden>
 
@@ -718,8 +978,8 @@ function dropsPairText(w){
   }).join(" · ");
 }
 var GROUP_COLORS = ["#7d8b6a","#9a7b2d","#5d7285","#a06a52","#6a7d8b","#8b7d9e","#7d6a4f","#5f7a6e"];
-var LS_KEY = "hangitt-scoring-v1"; /* primary autosave (v1.1+); older keys are read once for migration, never written */
-var LS_FALLBACK_KEYS = ["hangitt-next-v1", "crystallization-plate-v1"];
+var LS_KEY = "hangitt-scoring-v1"; /* primary autosave; older/test keys read once for migration, never written */
+var LS_FALLBACK_KEYS = ["hangitt-phone-v1", "hangitt-next-v1", "crystallization-plate-v1"];
 var FORMAT = "crystallization-plate-experiment", VERSION = 2;
 
 function $(id){ return document.getElementById(id); }
@@ -922,7 +1182,7 @@ function writeAutosave(){
     try{
       var stripped = JSON.parse(json);
       stripped.wells.forEach(function(w){
-        (w.observations||[]).forEach(function(o){ o.photo=""; });
+        (w.observations||[]).forEach(function(o){ if(o.photo&&o.photo.indexOf("data:")===0) o.photo=""; });
       });
       localStorage.setItem(LS_KEY, JSON.stringify(stripped));
       lastAutosaveStatus="stripped";
@@ -1041,8 +1301,11 @@ function normalize(s){
           date:String(o.date), score:String(o.score),
           note:String(o.note||""),
           drop:Math.min(base.dropsPerWell-1,Math.max(0,parseInt(o.drop,10)||0)),
-          photo:(typeof o.photo==="string" &&
-            /^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(o.photo)) ? o.photo : ""
+          photo:(typeof o.photo==="string" && /^idb:[A-Za-z0-9._-]+$/.test(o.photo))
+            ? o.photo
+            : (typeof o.photo==="string" &&
+            /^data:image\/(jpeg|jpg|png|webp|gif|heic|heif);base64,[A-Za-z0-9+/=\s]+$/.test(o.photo))
+            ? o.photo.replace(/\s+/g,"").replace("data:image/jpg;","data:image/jpeg;") : ""
         });
       });
       t.observations.sort(function(a,b){ return a.date<b.date?-1:(a.date>b.date?1:0); });
@@ -1783,6 +2046,8 @@ function selectGroup(gid){
 function renderPlate(){
   var plate=$("plate"); plate.innerHTML="";
   plate.dataset.cols=COLS.length; plate.dataset.rows=ROWS.length;
+  var psw=$("plate-scroll-wrap"); if(psw) psw.dataset.cols=COLS.length;
+  var psh=$("plate-swipe-hint"); if(psh) psh.hidden=false;
   plate.setAttribute("aria-label","Wells A1 to "+ROWS[ROWS.length-1]+COLS.length);
   ROWS.forEach(function(row){
     var lane=document.createElement("div");
@@ -2305,7 +2570,8 @@ function closeModal(){
 /* Keep Tab inside an open popup. */
 document.addEventListener("keydown",function(ev){
   if(ev.key!=="Tab") return;
-  var back=$("obs-editor-back").classList.contains("show") ? $("obs-editor")
+  var back=$("obs-sheet-back").classList.contains("show") ? $("obs-sheet")
+         : $("obs-editor-back").classList.contains("show") ? $("obs-editor")
          : ($("modal-back").classList.contains("show") ? $("modal") : null);
   if(!back) return;
   var f=Array.from(back.querySelectorAll(
@@ -2414,20 +2680,24 @@ function openGuide(){
    "<li><b>Ungroup</b> dissolves the group; every well keeps its own copy of the buffer.</li>"+
    "<li>To reuse one row's drop ratios in another row, right-click any well in the source row and choose <b>Copy drop ratios of row A</b> (or use the button in the editor), then right-click a well in the target row and choose <b>Paste drop ratios to row C</b>. Only the protein and reservoir volumes of the six wells are overwritten — buffers, groups and notes stay as they are. One Undo reverses the paste.</li></ul>"+
    "<h3>Text formatting</h3><ul>"+
-   "<li>Select text in the buffer condition, well notes, experiment Notes, or a metadata value (protein, concentration, protein buffer, additives), then use the <b>Format</b> buttons: <b>B</b> bold, <b>x\u2082</b> subscript, <b>x\u00b2</b> superscript, <b>Black</b> and <b>Red</b> for the selected text only, and the <b>Size</b> menu sets the selected text to 75%, 125% or 150% of its normal size (100% returns it to normal). Clicking bold, subscript or superscript again removes it; clicking Black or Red again returns the text to its default colour. Formats combine — for example a bold red subscript in a formula, or one component larger than the rest.</li>"+
+   "<li>Select text in the buffer condition, well notes, experiment Notes, or a metadata value (protein, concentration, protein buffer, additives), then use the <b>Format</b> buttons: <b>B</b> bold, <b>x\u2082</b> subscript, <b>x\u00b2</b> superscript, <b>Black</b> and <b>Red</b> for the selected text only, and the <b>Size</b> menu sets the selected text to 75%, 125% or 150% of the normal plate text size (100% is normal; the normal size itself is the compact size used on phone and PC alike). Clicking bold, subscript or superscript again removes it; clicking Black or Red again returns the text to its default colour. Formats combine — for example a bold red subscript in a formula, or one component larger than the rest.</li>"+
    "<li>Shortcuts in a text field: \u2318B bold, \u2318, subscript, \u2318. superscript.</li>"+
    "<li>Ordinary characters are safe: typing <b>~25%</b> (approximately), <b>10^6</b> or <b>**</b> as plain text stays plain text — only the Format buttons create formatting.</li>"+
    "<li>Formatting is stored in the JSON file as light markup in the same text fields — <b>**bold**</b>, <b>~subscript~</b>, <b>^superscript^</b>, <b>[red]...[/red]</b>, <b>[black]...[/black]</b>, <b>[size=125]...[/size]</b> — so older experiment files still open, and unmarked text keeps its usual colour. It renders on the plate and in every export.</li></ul>"+
    "<h3>Scoring drops</h3><ul>"+
    "<li>Press <b>Score drops</b> (top bar, right-click a well, or the <b>Observations</b> button in the editor). A popup opens — the side panel stays its normal length, and nothing scoring-related sits on screen otherwise except the small score chip in each well.</li>"+
-   "<li>Pick a score from the palette — <b>Clear, Precipitate, Phase separation, Microcrystals, Crystals, Salt crystals, Skin/other</b>, or <b>Erase</b> — then click wells one after another. <b>Each click records that score for the chosen date and autosaves instantly; there is no Save button.</b> The palette choice sticks, so a whole plate is one click per well; change the palette mid-way and the new score applies from then on. Progress shows as <b>n / 24 scored</b>, and wells not yet scored for that date are outlined.</li>"+
-   "<li>Clicking a well that already has a score that day updates it (a different score replaces it, keeping its note and photo); clicking with the same score again removes it — unless it has a note or photo, which are protected from an accidental second click (use <b>Erase</b> or Delete to remove those). One observation per well per day — never duplicates. Observations belong to that one well, even in a group.</li>"+
-   "<li>Keyboard: <kbd>1</kbd>–<kbd>7</kbd> pick a score, <kbd>0</kbd> erases, arrow keys move between wells, <kbd>Enter</kbd> applies. Undo (⌘Z) reverses each click.</li>"+
+   "<li><b>Tap a well, then choose what you see</b> — Clear, Precipitate, Phase separation, Microcrystals, Crystals, Salt crystals or Skin/other. A small panel (a bottom sheet on a phone) opens for that well, showing its buffer, the date and, for several drops per well, which drop you are scoring. <b>Tap an observation and it is recorded for the chosen date and autosaved instantly; there is no Save button.</b> The well's current score is ticked in the panel, <b>Erase</b> removes that day's score, and <b>Note &amp; photo</b> opens the note/photo editor. Progress shows as <b>n / 24 scored</b>, and wells not yet scored for that date are outlined. On a desktop you can still pick a score from the palette as an optional quick tool — wells then take that score with one click; click the palette choice again to turn it off.</li>"+
+   "<li>Choosing a different observation for a well that already has a score that day updates it, keeping its note and photo; choosing the ticked score again changes nothing, so a note or photo can never be lost by an accidental tap — use <b>Erase</b> in the panel (or Delete in the timeline) to remove a score. One observation per well per day — never duplicates. Observations belong to that one well, even in a group.</li>"+
+   "<li>Keyboard: <kbd>1</kbd>–<kbd>7</kbd> score the focused well, <kbd>0</kbd> erases it, arrow keys move between wells, <kbd>Enter</kbd> opens the observation panel. Undo (⌘Z) reverses each choice.</li>"+
    "<li>The date defaults to today and is remembered while you work. The well you last clicked shows its <b>timeline</b> beside the grid: every observation in date order with its <b>Day N</b> counted from the setup date.</li>"+
-   "<li>For a <b>note or photo</b>, click <b>Note / photo</b> under a scored well (or right-click / long-press it, click its chip on the plate, or click a timeline entry). The note autosaves as you type, <b>Add photo</b> attaches immediately (camera or photo library on a phone; photos are shrunk to at most 1200 px and compressed), and the date and score can be changed there too — again, no Save button. Delete removes the observation; Undo restores it.</li>"+
+   "<li>For a <b>note or photo</b>, click <b>Note / photo</b> under a scored well (or right-click / long-press it, click its chip on the plate, or click a timeline entry). The note autosaves as you type, <b>Add photo</b> attaches immediately (camera or photo library on a phone; photos are shrunk to at most 900 px, compressed to under about 200 KB, and kept in the device\u2019s photo storage (IndexedDB) so the autosave stays small; <b>Take photo</b> uses the camera directly (always a JPEG), <b>Choose photo</b> picks from the library), and the date and score can be changed there too — again, no Save button. Delete removes the observation; Undo restores it.</li>"+
    "<li>The latest score shows as a small coloured chip in each well on the normal plate.</li></ul>"+
    "<h3>Heatmap</h3><ul>"+
    "<li>Inside the Score drops popup, tick <b>Heatmap as of</b> and choose a date: every well is coloured by its latest score on or before that date, with counts beside it. Click a well to see its timeline; untick to score again. Closing the popup returns to the normal plate.</li></ul>"+
+   "<h3>On your phone</h3><ul>"+
+   "<li>48- and 96-well plates keep readable, full-size cells: <b>swipe sideways</b> across the plate to reach the later columns (a hint and a soft edge shadow show when there is more to see). Long buffers scroll inside their box, so wells stay a proper, even size; exports always show the complete buffer. Grouped wells still show their shared buffer once, spanning the lane.</li>"+
+   "<li>On a phone, <b>press and hold a well</b> for its options: copy buffer, copy this row\u2019s drop ratios, score this drop, select for grouping, edit or clear. <b>double-tap a well</b> for the detailed editor. While typing a buffer, crystallisation suggestions (ammonium sulfate, PEG 3350, HEPES…) appear as chips under the field — tap one to complete the word. To group wells, press <b>Select multiple</b> (or long-press \u2192 Select for grouping), tap adjacent wells, then press <b>Group wells</b> in the bar above the plate; <b>Ungroup</b> is in the same bar and in the long-press menu.</li>"+
+   "<li>Scoring is tap-first: press <b>Score drops</b>, <b>tap a well, then choose what you see</b> in the sheet that slides up. It saves instantly — no palette to pick first and no Save button. The well editor sits below the plate, and <b>Cite Hangitt</b> / <b>Install app</b> stay in the footer.</li></ul>"+
    "<h3>Plate types and drops per well</h3><ul>"+
    "<li>Use the <b>Plate</b> dropdown above the plate: hanging drop 24, sitting drop 24 / 48 / 96, or hanging drop 96. Wells with the same ID keep their buffer, drops, notes and scores when you switch; your reservoir volume is never changed for you (typical: 500 µL for 24-well, 200 µL for 48, 50–100 µL for 96 — set it in the header).</li>"+
    "<li><b>Drops per well</b> (1–3) is for several drops on one coverslip or in one sitting-drop well. Each drop has its own protein:reservoir volumes in the editor, shows in the well as e.g. <b>2:2 · 1:2 · 2:1</b>, and is scored separately — pick <b>Drop 1 / 2 / 3</b> in the Score drops popup.</li></ul>"+
@@ -2441,7 +2711,7 @@ function openGuide(){
    "<li>Work autosaves on this device as you type and is restored when you reopen the tool. Nothing is uploaded. The live web version also works offline after its first load; the downloaded Mac/Windows versions are offline from the start.</li>"+
    "<li><b>Save / Save As</b> downloads a readable JSON experiment file; <b>Open</b> loads one back. <b>New</b> starts a blank plate dated today.</li>"+
    "<li>Undo/redo: ⌘Z and ⇧⌘Z, covering every change, observations included.</li>"+
-   "<li>Observations and photos are saved inside the same JSON file and autosave. Older Hangitt files without observations open normally. If autosave storage fills up with photos, Hangitt warns you and keeps the plate data — press <b>Save</b> for the full JSON with photos.</li></ul>"+
+   "<li>Observations autosave with the plate; photos live in this device\u2019s photo storage (IndexedDB) and are <b>embedded into the JSON file when you press Save</b>, so a saved JSON still carries its photos to another device, where they are imported back into photo storage on Open. Older Hangitt files open normally.</li></ul>"+
    "<h3>Exporting</h3><ul>"+
    "<li>The default size is <b>Widescreen 16:9</b> — a 10 × 5.63 in slide (25.4 × 14.29 cm) rendered at <b>600 DPI</b> as a 6000 × 3375 px JPEG, or a PDF page of exactly that physical size with the same high-resolution chart embedded, ready to drop into a presentation.</li>"+
    "<li>For print, choose <b>A4 Landscape</b> or <b>A4 Portrait</b> in the size menu: a true A4 chart at 600 DPI (7016 × 4961 px landscape, 4961 × 7016 portrait) with the density written into the file.</li>"+
@@ -2452,8 +2722,8 @@ function openGuide(){
    "<li><b>Android (Chrome):</b> open the live Hangitt link, then press <b>Install app</b> in the footer (or Chrome menu \u2192 <b>Install app / Add to Home screen</b>). Hangitt opens full-screen from its own icon and works offline.</li>"+
    "<li><b>iPhone / iPad (Safari):</b> open the live Hangitt link in Safari, tap the <b>Share</b> button, choose <b>Add to Home Screen</b>, then <b>Add</b>. The <b>Install app</b> button in the footer shows these steps.</li>"+
    "<li>Your plates stay on your device. Note: the installed app keeps its own autosave, separate from the browser tab — a plate autosaved in the browser will not automatically appear in the installed app (and the other way round). Use <b>Save</b> to download the JSON and <b>Open</b> it in the other copy to move a plate.</li></ul>"+
-   "<h3>Citing Hangitt</h3><ul><li>If Hangitt helped your work, please cite it: press <b>Cite Hangitt</b> in the footer for plain-text and BibTeX forms. Please cite the version you used. DOI: 10.5281/zenodo.25753808 (all versions: 10.5281/zenodo.25753807).</li></ul>"+
-   "<h3>Keyboard</h3><ul><li>With the plate focused: arrow keys move between wells, Enter edits, Delete clears the selection. Esc cancels copy/duplicate targeting or closes a popup, ⌘S saves, ⌘O opens. In the Score drops popup: 1–7 pick a score, 0 erases, arrows move, Enter applies.</li></ul>"+
+   "<h3>Citing Hangitt</h3><ul><li>If Hangitt helped your work, please cite it: press <b>Cite Hangitt</b> in the footer for plain-text and BibTeX forms. Please cite the version you used. DOI: 10.5281/zenodo.25753807 (all versions; cite the version you used).</li></ul>"+
+   "<h3>Keyboard</h3><ul><li>With the plate focused: arrow keys move between wells, Enter edits, Delete clears the selection. Esc cancels copy/duplicate targeting or closes a popup, ⌘S saves, ⌘O opens. In the Score drops popup: tap a well and choose an observation, or 1–7 score the focused well, 0 erases, arrows move, Enter opens the observation panel.</li></ul>"+
    "</div><div class='modal-actions'><button class='btn primary' id='g-close'>Close</button></div>");
   $("g-close").addEventListener("click",closeModal);
 }
@@ -2486,6 +2756,7 @@ function experimentBaseName(){
     : (h.protein||"crystallization-plate")+(h.date?"_"+h.date:""), "crystallization-plate");
 }
 function saveJSON(filename){
+  if(window.__hangittSaveJSON){ window.__hangittSaveJSON(filename); return; }
   var data=JSON.parse(snapshot());
   data.savedAt=new Date().toISOString();
   downloadBlob(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),filename);
@@ -2776,15 +3047,15 @@ function chartMetrics(fmt){
       labelLS:1.1,gridRuleThick:1,colFrac:[0,0.26,0.50,0.72,1],
       plateTopGap:15,footerBaselineOffset:10,footTopOffset:14,
       gap:9,topH:18,bottomH:21,pad:10,inset:2,
-      measureReq:26,groupPxWide:15.5,groupPxMid:14.5,groupPxNarrow:14,
+      measureReq:26,groupPxWide:11.6,groupPxMid:10.9,groupPxNarrow:10.5,
       arrowReserve:84,arrowReserveSmall:26,groupHeightPad:8,refHeight:18,
-      soloPx:14.5,soloHeightPad:7,notesPx:9,notesGap:4,emptyHeight:20,
+      soloPx:10.9,soloHeightPad:7,notesPx:6.8,notesGap:4,emptyHeight:20,
       segLineWidth:1.4,segRadius:7,groupBarWidth:5,groupBarInsetY:7,
       hairlineInsetX:8,hairlineThick:1,
-      idPx:10.5,idYOffset:3,groupTxOffset:5,pairPx:13.5,pairYOffset:3,
+      idPx:7.9,idYOffset:3,groupTxOffset:5,pairPx:10.1,pairYOffset:3,
       groupArrowX:27,arrowTextGap:13,arrowLineWidth:1.6,
       arrowHeadW:11,arrowHeadH:5.5,arrowMinLen:15,
-      refPx:10,refYOffset:3.5,emptyPx:11,emptyYOffset:4,
+      refPx:7.5,refYOffset:3.5,emptyPx:8.3,emptyYOffset:4,
       footerPx:9.5,footerGap:24,footerMinPx:7,
       barrierWidth:2,barrierInset:4,barrierGap:2.5,
       soloJoin:false,fontScaleStep:0.025,minFontScale:0.12};
@@ -2816,21 +3087,21 @@ function chartMetrics(fmt){
     footTopOffset:Math.round(46*X),
     gap:Math.round(24*X),topH:Math.round(14*X+34*FS),bottomH:Math.round(16*X+42*FS),
     pad:Math.round(24*X),inset:Math.round(4*X),
-    measureReq:Math.round(64*X),groupPxWide:42*FS,groupPxMid:40*FS,groupPxNarrow:38*FS,
+    measureReq:Math.round(64*X),groupPxWide:31.5*FS,groupPxMid:30*FS,groupPxNarrow:28.5*FS,
     arrowReserve:Math.round(170*X),arrowReserveSmall:Math.round(44*X),
     groupHeightPad:Math.round(22*X),refHeight:Math.round(34*FS),
-    soloPx:38*FS,soloHeightPad:Math.round(18*X),
-    notesPx:21*FS,notesGap:Math.round(8*X),emptyHeight:Math.round(40*X),
+    soloPx:28.5*FS,soloHeightPad:Math.round(18*X),
+    notesPx:15.8*FS,notesGap:Math.round(8*X),emptyHeight:Math.round(40*X),
     segLineWidth:Math.max(2,Math.round(2*X)),segRadius:Math.round(12*X),
     groupBarWidth:Math.round(9*X),groupBarInsetY:Math.round(12*X),
     hairlineInsetX:Math.round(12*X),hairlineThick:Math.max(1.5,Math.round(1.6*X)),
-    idPx:Math.round(26*FS),idYOffset:Math.round(14*X),groupTxOffset:Math.round(8*X),
-    pairPx:Math.round(34*FS),pairYOffset:Math.round(14*X),
+    idPx:Math.round(19.5*FS),idYOffset:Math.round(14*X),groupTxOffset:Math.round(8*X),
+    pairPx:Math.round(25.5*FS),pairYOffset:Math.round(14*X),
     groupArrowX:Math.round(56*X),arrowTextGap:Math.round(28*X),
     arrowLineWidth:Math.max(2,Math.round(3*X)),
     arrowHeadW:Math.round(22*X),arrowHeadH:Math.round(11*X),arrowMinLen:30,
-    refPx:23*FS,refYOffset:Math.round(8*FS),
-    emptyPx:27*FS,emptyYOffset:Math.round(9*FS),
+    refPx:17.3*FS,refYOffset:Math.round(8*FS),
+    emptyPx:20.3*FS,emptyYOffset:Math.round(9*FS),
     footerPx:Math.round(26*FS),footerGap:Math.round(60*X),footerMinPx:34,
     barrierWidth:Math.max(3,Math.round(2.2*X)),barrierInset:Math.round(14*X),
     barrierGap:Math.round(6*X),
@@ -3643,7 +3914,7 @@ function newObsId(){
    clicking a well records it for the chosen date and autosaves
    immediately. Notes, photos and dates autosave the same way. */
 var heatmapOn=false, heatmapDate=todayISO();
-var scoringOpen=false, scoreDate=todayISO(), scoreDateDeliberate=false, scoreTool="clear",
+var scoringOpen=false, scoreDate=todayISO(), scoreDateDeliberate=false, scoreTool=null,
     scoreFocusWell="A1", scoreSessionChanged=false, lastScoredWell=null,
     suppressScoreClickUntil=0, savedIndTimer=null;
 var obsEditorTarget=null, photoTarget=null, scoreDrop=0;
@@ -3703,12 +3974,15 @@ function openScoringPopup(focusId,showTimeline){
     '<div class="drop-selector" id="score-drop-selector"></div>'+
     '<div class="score-palette" id="score-palette" role="toolbar" aria-label="Score palette"></div>'+
     '<div class="score-layout"><div>'+
+      '<p class="score-swipe-hint">Swipe sideways to see all wells \u2192</p>'+
       '<div class="score-grid" id="score-grid"></div>'+
-      '<p class="score-hint">Keys <kbd>1</kbd>–<kbd>7</kbd> pick a score, <kbd>0</kbd> erases, '+
-      'arrow keys move between wells, <kbd>Enter</kbd> applies. Right-click or long-press a '+
-      'scored well for its note and photo. Every click autosaves; Undo reverses it.</p>'+
+      '<p class="score-hint">Tap a well, then choose what you see. '+
+      'Keys <kbd>1</kbd>–<kbd>7</kbd> score the focused well, <kbd>0</kbd> erases, '+
+      'arrow keys move between wells. Right-click or long-press a '+
+      'scored well for its note and photo. Every choice autosaves; Undo reverses it.</p>'+
     '</div><aside class="obs-timeline-col" id="score-timeline" aria-label="Well timeline"></aside></div>',
     function(){
+      closeObsSheet(false);
       scoringOpen=false; heatmapOn=false;
       renderPlate(); renderInspector();
       if(scoreSessionChanged){
@@ -3805,8 +4079,11 @@ function renderScoring(preserveFocus){
   $("score-progress-bar").style.width=
     Math.round(scored/state.wells.length*100)+"%";
   $("score-subtitle").textContent=heatmapOn
-    ? "Heatmap view — wells are coloured by their latest score on or before the heatmap date. Click a well to see its timeline; untick Heatmap to score."
-    : "Pick a score, then click wells one after another — each click saves instantly. Clicking a well again with the same score removes it (unless it has a note or photo); a different score updates that day.";
+    ? "Heatmap view — wells are coloured by their latest score on or before the heatmap date. Tap a well to see its timeline; untick Heatmap to score."
+    : scoreTool
+    ? "Quick tool on: tap wells to apply "+(scoreTool==="erase"?"Erase":scoreDef(scoreTool).label)+
+      " — each tap saves instantly. Click the palette choice again to turn it off and choose per well."
+    : "Tap a well, then choose what you see — each choice saves instantly for the chosen date.";
   $("score-heatmap-on").checked=heatmapOn;
   if(document.activeElement!==$("score-heatmap-date")) $("score-heatmap-date").value=heatmapDate;
   $("score-heatmap-date").disabled=!heatmapOn;
@@ -3830,11 +4107,13 @@ function renderScoring(preserveFocus){
   palette.innerHTML=paletteHTML(true);
   palette.querySelectorAll("[data-tool]").forEach(function(btn){
     btn.addEventListener("click",function(){
-      scoreTool=btn.dataset.tool; renderScoring(true);
+      scoreTool=(scoreTool===btn.dataset.tool)?null:btn.dataset.tool;
+      renderScoring(true);
     });
   });
 
   grid.style.gridTemplateColumns="repeat("+COLS.length+",minmax(0,1fr))";
+  grid.style.setProperty("--score-cols",COLS.length); grid.dataset.cols=COLS.length;
   grid.innerHTML=state.wells.map(function(w){
     var obsToday=observationOn(w,scoreDate,scoreDrop);
     var shown=heatmapOn?latestObservation(w,heatmapDate,scoreDrop):obsToday;
@@ -3849,7 +4128,7 @@ function renderScoring(preserveFocus){
       (w.id===scoreFocusWell?" focused":"")+'"'+(tint?' style="background:'+tint+'"':"")+'>'+
       '<button type="button" class="score-well-main" data-apply="'+w.id+'" aria-label="'+
         w.id+(shown?": "+scoreDef(shown.score).label+" on "+prettyDate(shown.date):": not scored on "+prettyDate(scoreDate))+
-        (heatmapOn?". Show timeline":". Apply "+(scoreTool==="erase"?"erase":scoreDef(scoreTool).label))+'">'+
+        (heatmapOn?". Show timeline":scoreTool?". Apply "+(scoreTool==="erase"?"erase":scoreDef(scoreTool).label):". Choose observation")+'">'+
         '<span class="score-well-top"><span class="score-well-id">'+w.id+"</span>"+
         (w.id===lastScoredWell&&obsToday?'<span class="tick" aria-hidden="true">✓</span>':"")+
         (shown?scoreChipHTML(shown):"")+"</span>"+
@@ -3864,7 +4143,13 @@ function renderScoring(preserveFocus){
     var id=btn.dataset.apply, pressTimer=null;
     btn.addEventListener("click",function(){
       if(Date.now()<suppressScoreClickUntil) return;
-      applyScore(id);
+      if(heatmapOn){
+        setScoreSelection(id);
+        renderPlate(); renderInspector(); renderScoring(true);
+        var tl=$("score-timeline");
+        if(tl&&window.innerWidth<=900) tl.scrollIntoView({block:"start"});
+      }else if(scoreTool) applyScore(id);
+      else openObsSheet(id);
     });
     btn.addEventListener("contextmenu",function(ev){
       ev.preventDefault(); openWellObservation(id);
@@ -3892,10 +4177,7 @@ function renderScoring(preserveFocus){
   });
 
   renderScoreTimeline();
-  if(window.innerWidth<=640){
-    var pal=$("score-palette");
-    if(pal) $("modal").style.paddingBottom=(pal.offsetHeight+18)+"px";
-  }else $("modal").style.paddingBottom="";
+  $("modal").style.paddingBottom="";
 
   if(focusApply){
     var card=grid.querySelector('[data-apply="'+focusApply+'"]');
@@ -3915,8 +4197,8 @@ function renderScoreTimeline(){
     (w.groupId!=null?" · Group "+w.groupId+" (observations are for this well only)":"")+"</p>";
   if(!list.length){
     html+='<div class="obs-empty">No observations yet for '+scoreFocusWell+
-      ". Pick a score above and click "+scoreFocusWell+
-      " to record the first one — it saves instantly.</div>";
+      ". Tap "+scoreFocusWell+
+      ", then choose what you see to record the first one — it saves instantly.</div>";
   }else{
     html+='<div class="obs-timeline">'+list.map(function(o){
       var sd=scoreDef(o.score), dn=dayNumber(o.date);
@@ -3928,7 +4210,7 @@ function renderScoreTimeline(){
           scoreChipHTML(o,o.drop||0)+
           '<span style="font-size:12px;font-weight:600;color:'+sd.text+'">'+esc(sd.label)+"</span></div>"+
           (o.note?'<div class="obs-note">'+esc(o.note)+"</div>":"")+
-          (o.photo?'<span class="obs-thumb"><img src="'+esc(o.photo)+'" alt="Drop photo, '+
+          (o.photo?'<span class="obs-thumb"><img'+photoImgAttrs(o.photo)+' alt="Drop photo, '+
             scoreFocusWell+", "+prettyDate(o.date)+'"></span>':"")+
           '<div class="obs-item-actions">'+
             '<button type="button" class="btn small" data-obs-edit="'+esc(o.id)+'">Note / photo</button>'+
@@ -3953,37 +4235,142 @@ function renderScoreTimeline(){
    removes that day's observation; a different score updates it
    in place, keeping its note and photo. Each click is its own
    undo step. */
-function applyScore(id){
+function applyScore(id,tool,opts){
+  tool=tool||scoreTool;
   setScoreSelection(id);
-  if(heatmapOn){ renderPlate(); renderInspector(); renderScoring(true); return; }
+  if(heatmapOn||!tool){ renderPlate(); renderInspector(); renderScoring(true); return; }
   var w=well(id);
   if(!Array.isArray(w.observations)) w.observations=[];
   var existing=observationOn(w,scoreDate,scoreDrop);
-  if(existing && existing.score===scoreTool && (existing.note || existing.photo)){
+  if(existing && existing.score===tool && (existing.note || existing.photo)){
     renderPlate(); renderInspector(); renderScoring(true);
     toast(id+" already has that score with a "+
       (existing.photo?"photo":"note")+
       " — use Erase or Delete if you really want to remove it.",true);
     return;
   }
-  if(scoreTool==="erase"&&!existing){
+  if(tool==="erase"&&!existing){
     renderPlate(); renderInspector(); renderScoring(true); return;
   }
   pushHistory();
-  if(scoreTool==="erase"||(existing&&existing.score===scoreTool)){
+  if(tool==="erase"||(existing&&existing.score===tool)){
     w.observations=w.observations.filter(function(o){ return o!==existing; });
     lastScoredWell=null;
   }else if(existing){
-    existing.score=scoreTool; lastScoredWell=id;
+    existing.score=tool; lastScoredWell=id;
   }else{
-    w.observations.push({id:newObsId(),date:scoreDate,score:scoreTool,
+    w.observations.push({id:newObsId(),date:scoreDate,score:tool,
                          note:"",photo:"",drop:scoreDrop});
     w.observations.sort(function(a,b){ return a.date<b.date?-1:(a.date>b.date?1:0); });
     lastScoredWell=id;
   }
   renderPlate(); renderInspector(); renderScoring(true); scoreChanged();
+  if(opts&&opts.toast)
+    toast(tool==="erase" ? id+" score erased — saved."
+                         : id+" · "+scoreDef(tool).label+" — saved.");
   var card=document.querySelector('.score-well-main[data-apply="'+id+'"]');
   if(card) card.focus({preventScroll:true});
+}
+
+/* ---------------- observation sheet (tap a well, choose) ----------------
+   Bottom sheet on a phone, dropdown panel on a desktop. Choosing an
+   observation autosaves instantly through applyScore and closes the
+   sheet. Choosing the already-ticked score changes nothing, so a
+   note/photo can never be lost by an accidental tap; Erase removes. */
+var obsSheetWell=null;
+function openObsSheet(id){
+  obsSheetWell=id;
+  setScoreSelection(id);
+  renderPlate(); renderInspector(); renderScoring(true);
+  renderObsSheet();
+  $("obs-sheet-back").classList.add("show");
+  setTimeout(function(){
+    var cur=$("obs-sheet").querySelector(".obs-option.current")||
+            $("obs-sheet").querySelector(".obs-option");
+    if(cur) cur.focus({preventScroll:true});
+  },40);
+}
+function closeObsSheet(refocus){
+  var was=obsSheetWell; obsSheetWell=null;
+  $("obs-sheet-back").classList.remove("show");
+  if(refocus!==false&&was&&scoringOpen){
+    var card=document.querySelector('.score-well-main[data-apply="'+was+'"]');
+    if(card) card.focus({preventScroll:true});
+  }
+}
+function renderObsSheet(){
+  var id=obsSheetWell; if(!id) return;
+  var w=well(id), existing=observationOn(w,scoreDate,scoreDrop);
+  var buf=plainRichText(w.buffer).replace(/\n/g," · ").trim();
+  var dn=dayNumber(scoreDate);
+  var drops="";
+  if(dropsN()>1){
+    drops='<div class="obs-sheet-drops" role="group" aria-label="Drop">';
+    for(var di=0;di<dropsN();di++)
+      drops+='<button type="button" class="palette-btn'+(scoreDrop===di?" active":"")+
+        '" data-sheet-drop="'+di+'" aria-pressed="'+(scoreDrop===di)+'">Drop '+(di+1)+'</button>';
+    drops+="</div>";
+  }
+  var options=SCORES.map(function(sd){
+    var cur=existing&&existing.score===sd.key;
+    return '<button type="button" class="obs-option'+(cur?" current":"")+
+      '" data-sheet-score="'+sd.key+'" aria-pressed="'+!!cur+'"'+
+      (cur?' style="background:'+sd.tint+';border-color:'+sd.color+'"':"")+'>'+
+      '<i style="background:'+sd.color+'"></i><span class="obs-code">'+sd.code+'</span>'+
+      '<span class="obs-label">'+esc(sd.label)+'</span>'+
+      (cur?'<span class="obs-tick" aria-hidden="true">✓</span>':"")+'</button>';
+  }).join("");
+  var eraseSub=existing&&(existing.note||existing.photo)
+    ? "<small>Removes this score with its "+(existing.photo?"photo":"note")+"</small>" : "";
+  $("obs-sheet").innerHTML=
+    '<div class="obs-sheet-grab" aria-hidden="true"></div>'+
+    '<div class="obs-sheet-head"><div><h2 id="obs-sheet-title">Well '+id+
+    (dropsN()>1?" · Drop "+(scoreDrop+1):"")+'</h2>'+
+    '<div class="obs-sheet-date">'+prettyDate(scoreDate)+
+    (dn!=null?" · Day "+dn:"")+'</div></div>'+
+    '<button type="button" class="obs-sheet-close" id="obs-sheet-x" aria-label="Close">✕</button></div>'+
+    '<p class="obs-sheet-buf">'+esc(buf||"Empty well")+
+    (w.groupId!=null?" · Group "+esc(w.groupId):"")+'</p>'+
+    drops+
+    '<div class="obs-options" role="group" aria-label="Observation">'+options+
+    '<button type="button" class="obs-option erase" data-sheet-score="erase"'+
+    (existing?"":" disabled")+'>'+
+    '<i style="background:#fff;border:1.5px solid var(--danger)"></i>'+
+    '<span class="obs-code">—</span><span class="obs-label">Erase'+eraseSub+'</span></button></div>'+
+    '<div class="obs-sheet-actions">'+
+    '<button type="button" class="btn" id="obs-sheet-note"'+(existing?"":" disabled")+'>'+
+    (existing?"Note &amp; photo":"Note &amp; photo — pick a score first")+'</button>'+
+    '<button type="button" class="btn" id="obs-sheet-close">Close</button></div>';
+  $("obs-sheet-x").addEventListener("click",function(){ closeObsSheet(); });
+  $("obs-sheet-close").addEventListener("click",function(){ closeObsSheet(); });
+  $("obs-sheet").querySelectorAll("[data-sheet-drop]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      scoreDrop=+btn.dataset.sheetDrop;
+      renderPlate(); renderScoring(true); renderObsSheet();
+      var nb=$("obs-sheet").querySelector('[data-sheet-drop="'+scoreDrop+'"]');
+      if(nb) nb.focus({preventScroll:true});
+    });
+  });
+  $("obs-sheet").querySelectorAll("[data-sheet-score]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var tool=btn.dataset.sheetScore, cur=observationOn(well(id),scoreDate,scoreDrop);
+      closeObsSheet(false);
+      if(cur&&cur.score===tool){
+        toast(id+" already "+scoreDef(tool).label+" — kept as is.");
+        var card=document.querySelector('.score-well-main[data-apply="'+id+'"]');
+        if(card) card.focus({preventScroll:true});
+        return;
+      }
+      applyScore(id,tool,{toast:true});
+    });
+  });
+  var noteBtn=$("obs-sheet-note");
+  if(noteBtn) noteBtn.addEventListener("click",function(){
+    var cur=observationOn(well(id),scoreDate,scoreDrop);
+    if(!cur) return;
+    closeObsSheet(false);
+    openObservationEditor(id,cur.id);
+  });
 }
 
 /* Note/photo entry point from a well card: today's (or the
@@ -4015,6 +4402,11 @@ function deleteObservation(wellId,obsId){
 
 /* ---------------- observation editor ----------------
    Note, photo, date and score all autosave as they change. */
+function photoImgAttrs(photo){
+  if(photo&&photo.indexOf("idb:")===0)
+    return ' src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8Xw8AAwMCAO+ip1sAAAAASUVORK5CYII=" data-photo-ref="'+esc(photo)+'"';
+  return photo?' src="'+esc(photo)+'"':"";
+}
 function findObservation(wellId,obsId){
   var found=null;
   (well(wellId).observations||[]).forEach(function(o){ if(o.id===obsId) found=o; });
@@ -4057,11 +4449,13 @@ function renderObsEditor(){
     '<div class="field"><label for="oe-note">Note (optional)</label>'+
     '<textarea id="oe-note" rows="3" placeholder="e.g. ~50 µm, clustered">'+esc(o.note||"")+"</textarea></div>"+
     '<img class="obs-photo-preview'+(o.photo?" show":"")+'" id="oe-photo-preview" alt="Observation photo"'+
-      (o.photo?' src="'+esc(o.photo)+'"':"")+">"+
+      photoImgAttrs(o.photo)+">"+
     '<div class="obs-photo-row">'+
-      '<button type="button" class="btn small" id="oe-photo-btn">'+(o.photo?"Replace photo":"Add photo")+"</button>"+
+      '<button type="button" class="btn small" id="oe-photo-btn">'+(o.photo?"Replace photo":"Choose photo")+"</button>"+
+      '<button type="button" class="btn small" id="oe-photo-camera-btn">Take photo</button>'+
       (o.photo?'<button type="button" class="btn small danger" id="oe-photo-remove">Remove photo</button>':"")+
-      '<span style="font-size:12px;color:var(--ink2)">Compressed automatically; stored in the JSON.</span>'+
+      '<span style="font-size:12px;color:var(--ink2)">Compressed automatically. Photos are kept in this device\u2019s photo storage and embedded in the JSON when you Save.</span>'+
+      '<span id="oe-photo-diag" style="font-size:12px;color:var(--ink2);flex-basis:100%"></span>'+
     "</div>"+
     '<div class="modal-actions" style="justify-content:space-between">'+
       '<button type="button" class="btn danger" id="oe-delete">Delete observation</button>'+
@@ -4126,14 +4520,23 @@ function scorePopupKeydown(ev){
   var tag=(ev.target.tagName||"").toLowerCase();
   if(tag==="input"||tag==="textarea"||tag==="select"||ev.target.isContentEditable) return;
   if(ev.metaKey||ev.ctrlKey||ev.altKey) return;
+  var focusedWell=(ev.target.dataset&&ev.target.dataset.apply)||scoreFocusWell;
   if(!heatmapOn && /^[1-7]$/.test(ev.key)){
     ev.preventDefault();
-    scoreTool=SCORES[+ev.key-1].key; renderScoring(true); return;
+    var sheetWell=obsSheetWell;
+    if(sheetWell) closeObsSheet(false);
+    applyScore(sheetWell||focusedWell,SCORES[+ev.key-1].key,{toast:!!sheetWell});
+    return;
   }
   if(!heatmapOn && (ev.key==="0"||ev.key.toLowerCase()==="e")){
-    ev.preventDefault(); scoreTool="erase"; renderScoring(true); return;
+    ev.preventDefault();
+    var sheetWell2=obsSheetWell;
+    if(sheetWell2) closeObsSheet(false);
+    applyScore(sheetWell2||focusedWell,"erase",{toast:!!sheetWell2});
+    return;
   }
-  var idx=IDS.indexOf(scoreFocusWell), next=null;
+  if(obsSheetWell) return; /* arrows etc. stay inside the sheet */
+  var idx=IDS.indexOf(focusedWell), next=null;
   if(ev.key==="ArrowRight") next=Math.min(IDS.length-1,idx+1);
   else if(ev.key==="ArrowLeft") next=Math.max(0,idx-1);
   else if(ev.key==="ArrowDown") next=Math.min(IDS.length-1,idx+COLS.length);
@@ -4148,7 +4551,8 @@ function scorePopupKeydown(ev){
   }
   if((ev.key==="Enter"||ev.key===" ")&&
      (ev.target===$("modal")||ev.target===document.body)){
-    ev.preventDefault(); applyScore(scoreFocusWell);
+    ev.preventDefault();
+    if(scoreTool) applyScore(scoreFocusWell); else openObsSheet(scoreFocusWell);
   }
 }
 
@@ -4156,33 +4560,79 @@ function scorePopupKeydown(ev){
    shrinking if needed so one photo stays a modest part of the JSON. */
 function processPhotoFile(file){
   return new Promise(function(resolve,reject){
-    function draw(source,sw,sh){
-      var scale=Math.min(1,1200/Math.max(sw,sh));
-      var quality=0.82, out="";
-      for(var attempt=0;attempt<5;attempt++){
-        var cw=Math.max(1,Math.round(sw*scale)), ch=Math.max(1,Math.round(sh*scale));
-        var canvas=document.createElement("canvas"); canvas.width=cw; canvas.height=ch;
-        var ctx=canvas.getContext("2d");
-        ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,cw,ch);
-        ctx.drawImage(source,0,0,cw,ch);
-        out=canvas.toDataURL("image/jpeg",quality);
-        if(out.length<650000) break;
-        if(quality>0.55) quality-=0.12; else scale*=0.75;
+    if(!file){ reject(new Error("No photo was chosen.")); return; }
+    var done=false;
+    function fail(msg){ if(!done){ done=true; reject(new Error(msg)); } }
+    function finish(out){
+      if(done) return;
+      if(!out || !/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(out) || out.length<200){
+        fail("That photo could not be prepared on this device. Try a screenshot of it, or choose a JPEG/PNG copy."); return;
       }
-      resolve(out);
+      var probe=new Image();
+      probe.onload=function(){ if(probe.naturalWidth>0){ if(!done){ done=true; resolve(out); } } else fail("That photo could not be read on this device."); };
+      probe.onerror=function(){ fail("That photo could not be read on this device. Try a screenshot of it, or choose a JPEG/PNG copy."); };
+      probe.src=out;
     }
-    if(window.createImageBitmap){
-      createImageBitmap(file,{imageOrientation:"from-image"}).then(function(bmp){
-        draw(bmp,bmp.width,bmp.height);
-        if(bmp.close) bmp.close();
-      }).catch(function(){ fallback(); });
-    }else fallback();
+    function draw(source,sw,sh,fromFallback){
+      try{
+        if(!sw||!sh) throw new Error("bad size");
+        var scale=Math.min(1,900/Math.max(sw,sh)), quality=0.78, out="";
+        for(var attempt=0;attempt<10;attempt++){
+          var cw=Math.max(1,Math.round(sw*scale)), ch=Math.max(1,Math.round(sh*scale));
+          var canvas=document.createElement("canvas"); canvas.width=cw; canvas.height=ch;
+          var ctx=canvas.getContext("2d");
+          if(!ctx) throw new Error("no canvas");
+          ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,cw,ch);
+          ctx.drawImage(source,0,0,cw,ch);
+          out=canvas.toDataURL("image/jpeg",quality);
+          if(out && out.length>200 && out.length<270000) break; /* <~200 KB file */
+          if(quality>0.5) quality-=0.1; else scale*=0.75;
+          out="";
+        }
+        finish(out);
+      }catch(e){ if(fromFallback) fail("That photo could not be prepared on this device. Try a screenshot of it, or choose a JPEG/PNG copy."); else fallback(); }
+    }
+    var triedBitmap=false;
     function fallback(){
-      var url=URL.createObjectURL(file), img=new Image();
-      img.onload=function(){ draw(img,img.naturalWidth,img.naturalHeight); URL.revokeObjectURL(url); };
-      img.onerror=function(){ URL.revokeObjectURL(url); reject(new Error("Could not read that image.")); };
+      if(done) return;
+      var url;
+      try{ url=URL.createObjectURL(file); }catch(e){ fail("Could not read that image."); return; }
+      var img=new Image();
+      img.onload=function(){ var w=img.naturalWidth,h=img.naturalHeight; draw(img,w,h,true); setTimeout(function(){URL.revokeObjectURL(url);},500); };
+      img.onerror=function(){ URL.revokeObjectURL(url);
+        /* third decoder: FileReader data URL (some webviews refuse
+           object URLs for picker files but accept data URLs) */
+        try{
+          var rd=new FileReader();
+          rd.onload=function(){
+            var img2=new Image();
+            img2.onload=function(){ draw(img2,img2.naturalWidth,img2.naturalHeight,true); };
+            img2.onerror=function(){
+              fail("This browser could not decode that photo (HEIC photos sometimes need Safari). Nothing was saved — try \u201cTake photo\u201d instead, which uses the camera and always gives a JPEG, or choose a JPEG/PNG copy."); };
+            img2.src=rd.result;
+          };
+          rd.onerror=function(){ fail("Could not read that image. Try \u201cTake photo\u201d instead."); };
+          rd.readAsDataURL(file);
+        }catch(e){ fail("Could not read that image. Try \u201cTake photo\u201d instead."); }
+      };
       img.src=url;
     }
+    if(window.createImageBitmap){
+      triedBitmap=true;
+      var p;
+      try{ p=createImageBitmap(file,{imageOrientation:"from-image"}); }
+      catch(e){ p=null; }
+      if(p&&p.then) p.then(function(bmp){
+        draw(bmp,bmp.width,bmp.height); if(bmp.close) bmp.close();
+      }).catch(function(){
+        /* iOS/WKWebView may reject the options object: retry plain */
+        try{ createImageBitmap(file).then(function(bmp){
+          draw(bmp,bmp.width,bmp.height); if(bmp.close) bmp.close();
+        }).catch(function(){ fallback(); }); }
+        catch(e){ fallback(); }
+      });
+      else fallback();
+    }else fallback();
   });
 }
 function isoDayBefore(iso){
@@ -4774,9 +5224,9 @@ $("drops-per-well").addEventListener("change",function(){ switchDropsPerWell(+th
 $("btn-optimize").addEventListener("click",optimizeFromHits);
 
 /* ---------------- cite ---------------- */
-var APP_VERSION="1.2.0";
+var APP_VERSION="1.2.1";
 function citationPlain(){
-  return "Chowdhury, B. (2026). Hangitt: an offline tool for documenting, scoring and optimising vapour-diffusion crystallisation plates (Version "+APP_VERSION+") [Software]. https://doi.org/10.5281/zenodo.25753808";
+  return "Chowdhury, B. (2026). Hangitt: an offline tool for documenting, scoring and optimising vapour-diffusion crystallisation plates (Version "+APP_VERSION+") [Software]. https://doi.org/10.5281/zenodo.25753807";
 }
 function citationBibtex(){
   return "@software{chowdhury_hangitt_2026,\n"+
@@ -4787,7 +5237,7 @@ function citationBibtex(){
     "  version = {"+APP_VERSION+"},\n"+
     "  url     = {https://github.com/hangitt-app/hangitt},\n"+
     "  orcid   = {0009-0002-2475-5873},\n"+
-    "  doi     = {10.5281/zenodo.25753808}\n"+
+    "  doi     = {10.5281/zenodo.25753807}\n"+
     "}";
 }
 function openCite(){
@@ -4796,7 +5246,7 @@ function openCite(){
     '<p>If Hangitt helped your work, please cite it. Copy either form:</p>'+
     '<div class="field"><label>Plain text</label><textarea id="cite-plain" rows="4" readonly style="width:100%">'+esc(citationPlain())+'</textarea></div>'+
     '<div class="field"><label>BibTeX</label><textarea id="cite-bibtex" rows="9" readonly style="width:100%;font-family:ui-monospace,Menlo,monospace;font-size:12.5px">'+esc(citationBibtex())+'</textarea></div>'+
-    '<p class="hint">Author ORCID: <a href="https://orcid.org/0009-0002-2475-5873" target="_blank" rel="noopener">0009-0002-2475-5873</a>. Please cite the version you used. DOI: 10.5281/zenodo.25753808 (all versions: 10.5281/zenodo.25753807).</p>'+
+    '<p class="hint">Author ORCID: <a href="https://orcid.org/0009-0002-2475-5873" target="_blank" rel="noopener">0009-0002-2475-5873</a>. Please cite the version you used. DOI: 10.5281/zenodo.25753807 (all versions; cite the version you used).</p>'+
     '<div class="modal-actions"><button class="btn" id="cite-copy-plain">Copy plain text</button>'+
     '<button class="btn" id="cite-copy-bibtex">Copy BibTeX</button>'+
     '<button class="btn primary" id="cite-close">Close</button></div>');
@@ -4818,6 +5268,10 @@ document.addEventListener("click",function(ev){
 $("obs-editor-back").addEventListener("click",function(ev){
   if(ev.target===$("obs-editor-back")) closeObservationEditor();
 });
+$("obs-sheet-back").addEventListener("click",function(ev){
+  if(ev.target===$("obs-sheet-back")) closeObsSheet();
+});
+$("obs-sheet-back").addEventListener("keydown",scorePopupKeydown);
 /* A chosen photo attaches to its observation immediately. */
 $("obs-photo-file").addEventListener("change",function(ev){
   var file=ev.target.files[0]; ev.target.value="";
@@ -4827,10 +5281,15 @@ $("obs-photo-file").addEventListener("change",function(ev){
   processPhotoFile(file).then(function(dataUri){
     var o=findObservation(target.wellId,target.obsId);
     if(!o){ toast("That observation no longer exists — photo not added.",true); return; }
-    pushHistory(); o.photo=dataUri;
-    if(obsEditorTarget&&obsEditorTarget.obsId===o.id) renderObsEditor();
-    refreshBehindEditor(); scoreChanged();
-    toast("Photo added and saved ("+Math.round(dataUri.length*0.75/1024)+" KB after compression).");
+    var store=window.__hangittStorePhoto
+      ? window.__hangittStorePhoto(o.id,dataUri)
+      : Promise.resolve(dataUri);
+    return store.then(function(ref){
+      pushHistory(); o.photo=ref;
+      if(obsEditorTarget&&obsEditorTarget.obsId===o.id) renderObsEditor();
+      refreshBehindEditor(); scoreChanged();
+      toast("Photo added and saved ("+Math.round(dataUri.length*0.75/1024)+" KB after compression).");
+    });
   }).catch(function(e){ toast(e.message||"Could not read that image.",true); });
 });
 $("export-format").addEventListener("change",updateExportButton);
@@ -4850,7 +5309,8 @@ document.addEventListener("keydown",function(ev){
   if(mod && ev.key.toLowerCase()==="s"){ ev.preventDefault(); saveJSON(experimentBaseName()+".json"); return; }
   if(mod && ev.key.toLowerCase()==="o"){ ev.preventDefault(); $("file-open").click(); return; }
   if(ev.key==="Escape"){
-    if($("obs-editor-back").classList.contains("show")) closeObservationEditor();
+    if($("obs-sheet-back").classList.contains("show")) closeObsSheet();
+    else if($("obs-editor-back").classList.contains("show")) closeObservationEditor();
     else if($("modal-back").classList.contains("show")) closeModal();
     else if(pendingMode) cancelPendingMode();
     hideContext(); return;
@@ -4943,6 +5403,687 @@ if("serviceWorker" in navigator &&
   });
 })();
 
+
+/* PHONE2: long-press menu, grouping bar, photo fallback */
+(function(){
+  var suppressClickUntil=0;
+  function updateGroupBar(){
+    var bar=$("group-bar"); if(!bar) return;
+    var show=selectMode||selected.size>=2;
+    bar.classList.toggle("show",!!show);
+    $("gb-count").textContent=selected.size+" selected";
+    $("gb-group").disabled=selected.size<2;
+    $("gb-group").textContent=selected.size>=2?"Group "+selected.size+" wells":"Group wells";
+    $("gb-ungroup").disabled=!Array.from(selected).some(function(id){return well(id).groupId!=null;});
+  }
+  var _renderAll=renderAll;
+  renderAll=function(){ _renderAll(); updateGroupBar(); };
+  $("btn-select-mode").addEventListener("click",function(){
+    if(selectMode){ selected=new Set(); renderAll(); }
+    updateGroupBar();
+  });
+  $("gb-group").addEventListener("click",function(){ groupSelected(); updateGroupBar(); });
+  $("gb-ungroup").addEventListener("click",function(){ ungroupSelected(); updateGroupBar(); });
+  $("gb-done").addEventListener("click",function(){
+    selectMode=false; var b=$("btn-select-mode");
+    b.setAttribute("aria-pressed","false"); b.classList.remove("primary");
+    selectOnly(primary); updateGroupBar();
+  });
+  function enableSelectFor(id){
+    selectMode=true; var b=$("btn-select-mode");
+    b.setAttribute("aria-pressed","true"); b.classList.add("primary");
+    selected=new Set([id]); primary=id; anchor=id; renderAll();
+    toast("Tap adjacent wells to add them, then press Group wells.");
+    var bar=$("group-bar"); if(bar) bar.scrollIntoView({block:"nearest",behavior:"smooth"});
+  }
+  function wellMenu(id,x,y){
+    if(!selected.has(id)) selectOnly(id); else { primary=id; renderAll(); }
+    var w=well(id), grouped=w.groupId!=null;
+    showContext(x,y,[
+      {label:"Score drop — "+id, fn:function(){ openScoringPopup(id); setTimeout(function(){openObsSheet(id);},60); }},
+      {label:"Copy buffer", fn:function(){ copyBuffer(id); }},
+      {label:"Paste buffer", disabled:bufferClipboard==null, fn:pasteBuffer},
+      {label:"Copy row drop ratios (row "+id[0]+")", fn:function(){ copyRowRatios(id[0]); }},
+      {label:rowRatioClipboard?"Paste row ratios (from "+rowRatioClipboard.row+")":"Paste row drop ratios",
+       disabled:rowRatioClipboard==null, fn:function(){ pasteRowRatios(id[0]); }},
+      {sep:true},
+      {label:"Select for grouping", fn:function(){ enableSelectFor(id); }},
+      {label:selected.size>=2?"Group "+selected.size+" selected wells":"Group selected wells",
+       disabled:selected.size<2, fn:groupSelected},
+      {label:"Ungroup", disabled:!grouped, fn:function(){
+         selected=new Set(groupMembers(w.groupId).map(function(m){return m.id;}));
+         primary=id; ungroupSelected(); }},
+      {sep:true},
+      {label:"Edit well…", fn:function(){ openDetailEditor(id); }},
+      {label:"Clear well", fn:function(){ selected=new Set([id]); primary=id; clearSelected(); }}
+    ],"WELL "+id+(grouped?" · GROUP "+w.groupId:""));
+  }
+  var plate=$("plate"), timer=null, startX=0,startY=0,pressEl=null,fired=false;
+  function cancelPress(){ if(timer){clearTimeout(timer);timer=null;}
+    if(pressEl) pressEl.classList.remove("longpressing"); pressEl=null; }
+  plate.addEventListener("pointerdown",function(ev){
+    if(ev.pointerType==="mouse") return;
+    var el=ev.target.closest&&ev.target.closest(".well"); if(!el) return;
+    cancelPress(); pressEl=el; fired=false; startX=ev.clientX; startY=ev.clientY;
+    timer=setTimeout(function(){
+      fired=true; suppressClickUntil=Date.now()+700;
+      el.classList.remove("longpressing");
+      if(navigator.vibrate) try{navigator.vibrate(12);}catch(e){}
+      wellMenu(el.dataset.id,ev.clientX,ev.clientY);
+    },450);
+    setTimeout(function(){ if(pressEl===el&&timer) el.classList.add("longpressing"); },180);
+  },{passive:true});
+  plate.addEventListener("pointermove",function(ev){
+    if(timer&&(Math.abs(ev.clientX-startX)>12||Math.abs(ev.clientY-startY)>12)) cancelPress();
+  },{passive:true});
+  ["pointerup","pointercancel","pointerleave"].forEach(function(t){
+    plate.addEventListener(t,function(){ if(!fired) cancelPress(); else {timer=null;pressEl=null;} },{passive:true});
+  });
+  plate.addEventListener("click",function(ev){
+    if(Date.now()<suppressClickUntil){ ev.preventDefault(); ev.stopPropagation(); }
+  },true);
+  plate.addEventListener("contextmenu",function(ev){
+    /* touch long-press already opens our menu; stop native callout */
+    if(window.matchMedia&&window.matchMedia("(pointer:coarse)").matches) ev.preventDefault();
+  },true);
+  /* broken-photo fallback everywhere photos render */
+  document.addEventListener("error",function(ev){
+    var img=ev.target;
+    if(!img||img.tagName!=="IMG") return;
+    if(!(img.classList.contains("obs-photo-preview")||img.closest(".obs-thumb")||img.classList.contains("photo-large"))) return;
+    if(img.dataset.photoRef&&!img.dataset.photoHydrated) return;
+    var d=document.createElement("div"); d.className="photo-fallback";
+    d.textContent="Photo could not be displayed on this device. The observation is kept — replace the photo with a JPEG/PNG copy if needed.";
+    img.replaceWith(d);
+  },true);
+  updateGroupBar();
+})();
+
+
+/* PHONE3: photo healing, autocomplete, double-tap, scroll-tap guard */
+(function(){
+  /* ---------- photo healing ----------
+     Root cause of broken phone photos: stored photos were not
+     guaranteed baseline JPEG — import accepted PNG/WebP/GIF (some
+     phone webviews cannot decode WebP), HEIC/whitespace data URIs
+     were silently dropped, photos could be ~650 KB, and nothing
+     ever re-checked an existing photo. Now: every photo is
+     transcoded to a modest baseline JPEG and verified by decoding
+     before it is stored; existing photos are healed on load. */
+  function dataUriToBlob(uri){
+    var m=/^data:([^;,]+)?(;base64)?,([\s\S]*)$/.exec(uri||"");
+    if(!m) return null;
+    try{
+      var bin=atob(m[3].replace(/\s+/g,"")), bytes=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+      return new Blob([bytes],{type:m[1]||"image/jpeg"});
+    }catch(e){ return null; }
+  }
+  function encodeJpeg(source,sw,sh){
+    var scale=Math.min(1,900/Math.max(sw,sh)), quality=0.78, out="";
+    for(var a=0;a<10;a++){
+      var cw=Math.max(1,Math.round(sw*scale)), ch=Math.max(1,Math.round(sh*scale));
+      var c=document.createElement("canvas"); c.width=cw; c.height=ch;
+      var ctx=c.getContext("2d"); if(!ctx) return "";
+      ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,cw,ch);
+      ctx.drawImage(source,0,0,cw,ch);
+      out=c.toDataURL("image/jpeg",quality);
+      if(out&&out.length>200&&out.length<270000) return out;
+      if(quality>0.5) quality-=0.1; else scale*=0.75;
+    }
+    return out&&out.length<270000?out:"";
+  }
+  function decodeAndEncode(blob){
+    return new Promise(function(resolve){
+      function viaImage(){
+        var url; try{ url=URL.createObjectURL(blob); }catch(e){ resolve(""); return; }
+        var img=new Image();
+        img.onload=function(){ var o=""; try{ o=encodeJpeg(img,img.naturalWidth,img.naturalHeight); }catch(e){}
+          setTimeout(function(){URL.revokeObjectURL(url);},300); resolve(o); };
+        img.onerror=function(){ URL.revokeObjectURL(url); resolve(""); };
+        img.src=url;
+      }
+      if(window.createImageBitmap){
+        var tries=[function(){return createImageBitmap(blob,{imageOrientation:"from-image"});},
+                   function(){return createImageBitmap(blob);}];
+        (function next(i){
+          if(i>=tries.length){ viaImage(); return; }
+          var p; try{ p=tries[i](); }catch(e){ next(i+1); return; }
+          if(!p||!p.then){ next(i+1); return; }
+          p.then(function(bmp){ var o=""; try{ o=encodeJpeg(bmp,bmp.width,bmp.height); }catch(e){}
+            if(bmp.close)bmp.close(); if(o) resolve(o); else next(i+1);
+          }).catch(function(){ next(i+1); });
+        })(0);
+      } else viaImage();
+    });
+  }
+  function verifyDecodes(uri){
+    return new Promise(function(resolve){
+      var img=new Image();
+      img.onload=function(){ resolve(img.naturalWidth>0); };
+      img.onerror=function(){ resolve(false); };
+      img.src=uri;
+    });
+  }
+  /* Returns a healed baseline-JPEG data URI, the original if it is
+     already a modest JPEG that decodes, or "" if unrecoverable. */
+  function healPhoto(uri){
+    if(!uri||String(uri).indexOf("idb:")===0) return Promise.resolve(uri||"");
+    var clean=String(uri).replace(/\s+/g,"").replace("data:image/jpg;","data:image/jpeg;");
+    var isJpeg=/^data:image\/jpeg;base64,/.test(clean);
+    return verifyDecodes(clean).then(function(ok){
+      if(ok&&isJpeg&&clean.length<270000) return clean;
+      var blob=dataUriToBlob(clean);
+      if(!blob) return ok?clean:"";
+      return decodeAndEncode(blob).then(function(out){
+        if(!out) return ok?clean:"";
+        return verifyDecodes(out).then(function(ok2){ return ok2?out:(ok?clean:""); });
+      });
+    });
+  }
+  var healing=false;
+  function healAllPhotos(){
+    if(healing) return; healing=true;
+    var jobs=[];
+    state.wells.forEach(function(w){ (w.observations||[]).forEach(function(o){
+      if(o.photo&&o.photo.indexOf("data:")===0) jobs.push({o:o,old:o.photo});
+    });});
+    var changed=0;
+    (function next(i){
+      if(i>=jobs.length){ healing=false;
+        if(changed){ renderAll(); writeAutosave();
+          toast("Repaired "+changed+" photo"+(changed>1?"s":"")+" so "+(changed>1?"they display":"it displays")+" on this device."); }
+        return; }
+      var j=jobs[i];
+      healPhoto(j.old).then(function(out){
+        if(out&&out!==j.old&&j.o.photo===j.old){ j.o.photo=out; changed++; }
+        next(i+1);
+      }).catch(function(){ next(i+1); });
+    })(0);
+  }
+  /* img error: try recovery before showing the fallback message */
+  document.addEventListener("error",function(ev){
+    var img=ev.target;
+    if(!img||img.tagName!=="IMG"||img.dataset.healTried) return;
+    if(!(img.classList.contains("obs-photo-preview")||img.closest(".obs-thumb")||img.classList.contains("photo-large"))) return;
+    img.dataset.healTried="1";
+    var old=img.getAttribute("src")||"";
+    healPhoto(old).then(function(out){
+      if(out&&out!==old){
+        state.wells.forEach(function(w){ (w.observations||[]).forEach(function(o){
+          if(o.photo===old) o.photo=out; });});
+        writeAutosave(); img.src=out;
+      }
+    });
+  },true);
+  setTimeout(healAllPhotos,600);
+  /* heal again after Open / undo restores different photos */
+  var _restore=restore;
+  restore=function(json){ _restore(json); setTimeout(healAllPhotos,300); };
+  window.__hangittHealPhoto=healPhoto;
+  window.__hangittHealAll=healAllPhotos;
+
+  /* ---------- crystallisation autocomplete ---------- */
+  var TERMS=["ammonium sulfate","ammonium sulphate","ammonium phosphate",
+   "ammonium acetate","ammonium chloride","ammonium nitrate",
+   "ammonium thiocyanate","ammonium tartrate","ammonium formate",
+   "sodium chloride","sodium acetate","sodium citrate","sodium phosphate",
+   "sodium sulfate","sodium sulphate","sodium nitrate","sodium thiocyanate",
+   "sodium tartrate","sodium formate","sodium malonate","sodium succinate",
+   "sodium cacodylate","sodium fluoride","sodium iodide","sodium bromide",
+   "potassium chloride","potassium phosphate","potassium acetate",
+   "potassium citrate","potassium sulfate","potassium sulphate",
+   "potassium nitrate","potassium thiocyanate","potassium tartrate",
+   "potassium formate","potassium sodium tartrate",
+   "lithium chloride","lithium sulfate","lithium sulphate","lithium acetate",
+   "magnesium chloride","magnesium sulfate","magnesium sulphate","magnesium acetate",
+   "calcium chloride","calcium acetate","zinc acetate","zinc sulfate",
+   "zinc sulphate","nickel chloride","cobalt chloride","manganese chloride",
+   "HEPES","MES","Tris","Tris-HCl","Bis-Tris","Bis-Tris propane","imidazole",
+   "citrate","acetate","phosphate","sulfate","sulphate","chloride","nitrate",
+   "thiocyanate","tartrate","formate","malonate","succinate","cacodylate",
+   "PEG 3350","PEG 4000","PEG 6000","PEG 8000","PEG 2000","PEG 1000",
+   "PEG MME 550","PEG MME 2000","PEG MME 5000","MPD","glycerol",
+   "ethylene glycol","propylene glycol","isopropanol","ethanol","methanol",
+   "1,4-dioxane","NaCl","KCl","LiCl","MgCl2","CaCl2","ZnCl2","Na2SO4",
+   "(NH4)2SO4","Li2SO4","MgSO4","NH4Cl","NaF","NaI","NaBr","pH"];
+  function suggestionsFor(textBefore){
+    var m=/([A-Za-z][A-Za-z0-9\-]*|\d+)$/.exec(textBefore);
+    if(!m) return null;
+    var token=m[1], low=token.toLowerCase();
+    var before=textBefore.slice(0,textBefore.length-token.length);
+    var prevM=/([A-Za-z][A-Za-z\-]*)\s+$/.exec(before);
+    if(token.length<2&&!prevM) return null;
+    var prev=prevM?prevM[1].toLowerCase():"";
+    var out=[];
+    TERMS.forEach(function(t){
+      var tl=t.toLowerCase();
+      if(prev&&tl.indexOf(prev+" ")===0){
+        var rest=t.slice(prev.length+1);
+        if(rest.toLowerCase().indexOf(low)===0&&rest.toLowerCase()!==low)
+          out.push({label:t,insert:rest});
+      }else if(tl.indexOf(low)===0&&tl!==low){
+        out.push({label:t,insert:t});
+      }
+    });
+    /* de-dupe by insert, cap 6 */
+    var seen={},res=[];
+    out.forEach(function(o){ if(!seen[o.insert]){seen[o.insert]=1;res.push(o);} });
+    return res.length?{token:token,list:res.slice(0,6)}:null;
+  }
+  function attachAutocomplete(el){
+    if(!el||el.dataset.acAttached) return;
+    el.dataset.acAttached="1";
+    var bar=document.createElement("div"); bar.className="ac-chips";
+    bar.setAttribute("role","listbox"); bar.setAttribute("aria-label","Buffer suggestions");
+    el.parentNode.insertBefore(bar,el.nextSibling);
+    var current=null;
+    function hide(){ bar.classList.remove("show"); bar.innerHTML=""; current=null; }
+    function caretInfo(){
+      var sel=window.getSelection();
+      if(!sel.rangeCount) return null;
+      var range=sel.getRangeAt(0);
+      if(!el.contains(range.startContainer)) return null;
+      var pre=range.cloneRange(); pre.selectNodeContents(el);
+      pre.setEnd(range.startContainer,range.startOffset);
+      return {range:range,text:pre.toString()};
+    }
+    function refresh(){
+      var info=caretInfo(); if(!info){ hide(); return; }
+      if(/[\s\n]$/.test(info.text)){ hide(); return; }
+      var sug=suggestionsFor(info.text);
+      if(!sug){ hide(); return; }
+      current=sug;
+      bar.innerHTML="";
+      sug.list.forEach(function(o){
+        var b=document.createElement("button"); b.type="button";
+        b.className="ac-chip"; b.textContent=o.label; b.tabIndex=-1;
+        b.addEventListener("pointerdown",function(ev){
+          ev.preventDefault(); ev.stopPropagation(); accept(o);
+        });
+        b.addEventListener("click",function(ev){
+          ev.preventDefault(); ev.stopPropagation();
+        });
+        bar.appendChild(b);
+      });
+      bar.classList.add("show");
+    }
+    function accept(o){
+      if(!current) return;
+      var info=caretInfo(); if(!info) return;
+      var range=info.range, node=range.startContainer;
+      /* PHONE4: remember where the caret must end up (end of the
+         inserted term + a space) as a plain-text offset, because the
+         input handler re-renders the inspector and would otherwise
+         drop focus/caret — it must stay in this buffer box, never
+         jump to the protein drop-ratio field. */
+      var caretOffset=info.text.length-current.token.length+o.insert.length+1;
+      if(node.nodeType===3){
+        var start=Math.max(0,range.startOffset-current.token.length);
+        var r=document.createRange();
+        r.setStart(node,start); r.setEnd(node,range.startOffset);
+        var sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      }
+      document.execCommand("insertText",false,o.insert+" ");
+      hide();
+      el.dispatchEvent(new Event("input",{bubbles:true}));
+      el.focus({preventScroll:true});
+      /* restore caret by plain-text offset (rich fields expose
+         setRichPlainOffset; fall back to walking text nodes) */
+      try{
+        if(typeof setRichPlainOffset==="function") setRichPlainOffset(el,caretOffset);
+        else{
+          var walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n,left=caretOffset;
+          while((n=walker.nextNode())){
+            if(left<=n.textContent.length){
+              var rr=document.createRange(); rr.setStart(n,left); rr.collapse(true);
+              var s2=window.getSelection(); s2.removeAllRanges(); s2.addRange(rr);
+              break;
+            }
+            left-=n.textContent.length;
+          }
+        }
+      }catch(e){}
+    }
+    el.addEventListener("input",refresh);
+    el.addEventListener("keyup",function(ev){
+      if(ev.key==="Escape") hide();
+    });
+    el.addEventListener("keydown",function(ev){
+      if(ev.key==="Tab"&&current&&current.list.length){
+        ev.preventDefault(); accept(current.list[0]);
+      }else if(ev.key==="Enter"||ev.key===" "){ hide(); }
+    });
+    el.addEventListener("blur",function(){ setTimeout(hide,180); });
+  }
+  attachAutocomplete($("insp-buffer"));
+  new MutationObserver(function(){
+    attachAutocomplete(document.getElementById("m-buffer"));
+  }).observe(document.body,{childList:true,subtree:true});
+  window.__hangittSuggest=suggestionsFor;
+
+  /* ---------- double-tap well -> detailed editor (touch) ---------- */
+  var plate=$("plate"), lastTap={id:null,t:0,x:0,y:0}, downPos=null;
+  plate.addEventListener("pointerdown",function(ev){
+    downPos={x:ev.clientX,y:ev.clientY,t:Date.now()};
+  },{passive:true});
+  plate.addEventListener("pointerup",function(ev){
+    if(ev.pointerType==="mouse") return;
+    var el=ev.target.closest&&ev.target.closest(".well"); if(!el) return;
+    if(downPos&&(Math.abs(ev.clientX-downPos.x)>14||Math.abs(ev.clientY-downPos.y)>14)){
+      lastTap={id:null,t:0}; return; /* scroll/swipe, not a tap */
+    }
+    var now=Date.now();
+    if(lastTap.id===el.dataset.id&&now-lastTap.t<380){
+      lastTap={id:null,t:0};
+      selectOnly(el.dataset.id); openDetailEditor(el.dataset.id);
+    }else lastTap={id:el.dataset.id,t:now};
+  },{passive:true});
+  /* a scroll gesture inside a buffer must not select/score on release */
+  plate.addEventListener("click",function(ev){
+    if(downPos&&(Math.abs(ev.clientX-downPos.x)>14||Math.abs(ev.clientY-downPos.y)>14)){
+      ev.preventDefault(); ev.stopPropagation();
+    }
+  },true);
+})();
+
+
+/* PHONE4: IndexedDB photo storage.
+   Why: in a phone in-app webview / Safari, giant base64 data URIs in
+   localStorage autosave can silently fail or be truncated (quota),
+   and some webviews will not render very large data-URI images.
+   Photos now live as JPEG blobs in IndexedDB keyed by observation
+   id; state/autosave/undo keep only a tiny "idb:<obsId>" reference.
+   Display uses object URLs. Save embeds JPEG data URIs into the
+   JSON; Open migrates embedded photos back into IndexedDB. If
+   IndexedDB is unavailable, the data URI is kept in state as before. */
+(function(){
+  var DB_NAME="hangitt-photos", STORE="photos", dbPromise=null, idbOK=null;
+  var urlCache={}, urlPending={};
+  function openDB(){
+    if(dbPromise) return dbPromise;
+    dbPromise=new Promise(function(resolve){
+      if(!window.indexedDB){ idbOK=false; resolve(null); return; }
+      var req;
+      try{ req=indexedDB.open(DB_NAME,1); }
+      catch(e){ idbOK=false; resolve(null); return; }
+      req.onupgradeneeded=function(){
+        var db=req.result;
+        if(!db.objectStoreNames.contains(STORE))
+          db.createObjectStore(STORE,{keyPath:"id"});
+      };
+      req.onsuccess=function(){ idbOK=true; resolve(req.result); };
+      req.onerror=function(){ idbOK=false; resolve(null); };
+      req.onblocked=function(){ idbOK=false; resolve(null); };
+    });
+    return dbPromise;
+  }
+  function tx(mode,fn){
+    return openDB().then(function(db){
+      if(!db) return null;
+      return new Promise(function(resolve){
+        var t,store,req;
+        try{
+          t=db.transaction(STORE,mode); store=t.objectStore(STORE);
+          req=fn(store);
+        }catch(e){ resolve(null); return; }
+        if(req){
+          req.onsuccess=function(){ resolve(req.result); };
+          req.onerror=function(){ resolve(null); };
+        }else{
+          t.oncomplete=function(){ resolve(true); };
+          t.onerror=function(){ resolve(null); };
+          t.onabort=function(){ resolve(null); };
+        }
+      });
+    });
+  }
+  function idbPut(id,blob){
+    return tx("readwrite",function(st){
+      return st.put({id:id,blob:blob,updated:Date.now()});
+    }).then(function(r){ return r!=null; });
+  }
+  function idbGet(id){
+    return tx("readonly",function(st){ return st.get(id); })
+      .then(function(rec){ return rec&&rec.blob?rec.blob:null; });
+  }
+  function idbCount(){
+    return tx("readonly",function(st){ return st.count(); })
+      .then(function(n){ return typeof n==="number"?n:0; });
+  }
+  function dataUriToBlob(uri){
+    var m=/^data:([^;,]+)?(;base64)?,([\s\S]*)$/.exec(uri||"");
+    if(!m) return null;
+    try{
+      var bin=atob(m[3].replace(/\s+/g,"")), bytes=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) bytes[i]=bin.charCodeAt(i);
+      return new Blob([bytes],{type:m[1]||"image/jpeg"});
+    }catch(e){ return null; }
+  }
+  function blobToDataUri(blob){
+    return new Promise(function(resolve){
+      var rd=new FileReader();
+      rd.onload=function(){ resolve(rd.result); };
+      rd.onerror=function(){ resolve(""); };
+      rd.readAsDataURL(blob);
+    });
+  }
+  /* Store a verified JPEG data URI; resolves to "idb:<id>" or,
+     if IndexedDB is unavailable/fails, the data URI itself. */
+  function storePhoto(obsId,dataUri){
+    var blob=dataUriToBlob(dataUri);
+    if(!blob) return Promise.resolve(dataUri);
+    return idbPut(obsId,blob).then(function(ok){
+      if(!ok) return dataUri;
+      if(urlCache[obsId]){ try{URL.revokeObjectURL(urlCache[obsId]);}catch(e){} }
+      urlCache[obsId]=URL.createObjectURL(blob);
+      return "idb:"+obsId;
+    });
+  }
+  function photoObjectUrl(ref){
+    var id=ref.slice(4);
+    if(urlCache[id]) return Promise.resolve(urlCache[id]);
+    if(urlPending[id]) return urlPending[id];
+    urlPending[id]=idbGet(id).then(function(blob){
+      delete urlPending[id];
+      if(!blob) return "";
+      urlCache[id]=URL.createObjectURL(blob);
+      return urlCache[id];
+    });
+    return urlPending[id];
+  }
+  /* Display: any <img src="idb:..."> gets its object URL. */
+  function hydrateImgs(root){
+    var imgs=(root||document).querySelectorAll?
+      (root||document).querySelectorAll('img[data-photo-ref]:not([data-photo-hydrated])'):[];
+    imgs.forEach(function(img){
+      var ref=img.dataset.photoRef;
+      img.dataset.photoHydrated="1";
+      photoObjectUrl(ref).then(function(url){
+        if(url){ img.src=url; }
+        else{
+          var d=document.createElement("div"); d.className="photo-fallback";
+          d.textContent="This photo is in the plate record but its image is not in this device\u2019s photo storage. Open the saved JSON (which embeds photos) or replace the photo.";
+          if(img.parentNode) img.replaceWith(d);
+        }
+      });
+    });
+  }
+  new MutationObserver(function(muts){
+    muts.forEach(function(m){
+      m.addedNodes.forEach(function(n){
+        if(n.nodeType!==1) return;
+        if(n.tagName==="IMG"&&n.dataset&&n.dataset.photoRef)
+          hydrateImgs(n.parentNode||document);
+        else if(n.querySelector) hydrateImgs(n);
+      });
+    });
+  }).observe(document.body,{childList:true,subtree:true});
+
+  /* Migrate embedded data-URI photos (old autosave, Open JSON, undo)
+     into IndexedDB, replacing them with references. */
+  var migrating=false;
+  function migratePhotos(){
+    if(migrating) return Promise.resolve(0);
+    var jobs=[];
+    state.wells.forEach(function(w){ (w.observations||[]).forEach(function(o){
+      if(o.photo&&o.photo.indexOf("data:")===0) jobs.push(o);
+    });});
+    if(!jobs.length) return Promise.resolve(0);
+    migrating=true;
+    var changed=0;
+    return openDB().then(function(db){
+      if(!db){ migrating=false; return 0; }
+      return jobs.reduce(function(chain,o){
+        return chain.then(function(){
+          var heal=window.__hangittHealPhoto
+            ? window.__hangittHealPhoto(o.photo)
+            : Promise.resolve(o.photo);
+          return heal.then(function(uri){
+            if(!uri) return;
+            return storePhoto(o.id,uri).then(function(ref){
+              if(ref.indexOf("idb:")===0&&o.photo.indexOf("data:")===0){
+                o.photo=ref; changed++;
+              }
+            });
+          });
+        });
+      },Promise.resolve()).then(function(){
+        migrating=false;
+        if(changed){
+          writeAutosave();
+          if(scoringOpen) renderScoring(true);
+          if(obsEditorTarget) renderObsEditor();
+          hydrateImgs(document);
+        }
+        return changed;
+      });
+    });
+  }
+  setTimeout(migratePhotos,800);
+  setInterval(migratePhotos,2500);
+  var _restore4=restore;
+  restore=function(json){ _restore4(json); setTimeout(migratePhotos,350); };
+
+  /* Save: embed photos from IndexedDB into the JSON file. */
+  function saveJSONEmbedded(filename){
+    var data=JSON.parse(snapshot());
+    data.savedAt=new Date().toISOString();
+    var jobs=[];
+    data.wells.forEach(function(w){ (w.observations||[]).forEach(function(o){
+      if(o.photo&&o.photo.indexOf("idb:")===0) jobs.push(o);
+    });});
+    Promise.all(jobs.map(function(o){
+      return idbGet(o.photo.slice(4)).then(function(blob){
+        if(!blob){ o.photo=""; return; }
+        return blobToDataUri(blob).then(function(uri){ o.photo=uri; });
+      });
+    })).then(function(){
+      downloadBlob(new Blob([JSON.stringify(data,null,2)],
+        {type:"application/json"}),filename);
+      toast("Saved "+filename+(jobs.length?
+        " (with "+jobs.length+" photo"+(jobs.length>1?"s":"")+" embedded)":""));
+    });
+  }
+  window.__hangittStorePhoto=storePhoto;
+  window.__hangittSaveJSON=saveJSONEmbedded;
+  window.__hangittMigratePhotos=migratePhotos;
+  window.__hangittPhotoCount=idbCount;
+  window.__hangittPhotoObjectUrl=photoObjectUrl;
+
+  /* Camera capture: same attach pipeline as Choose photo. */
+  document.addEventListener("click",function(ev){
+    var btn=ev.target.closest&&ev.target.closest("#oe-photo-camera-btn");
+    if(!btn||!obsEditorTarget) return;
+    photoTarget={wellId:obsEditorTarget.wellId,obsId:obsEditorTarget.obsId};
+    $("obs-photo-camera").click();
+  });
+  $("obs-photo-camera").addEventListener("change",function(ev){
+    var file=ev.target.files[0]; ev.target.value="";
+    if(!file||!photoTarget) return;
+    var target=photoTarget; photoTarget=null;
+    toast("Preparing photo\u2026");
+    processPhotoFile(file).then(function(dataUri){
+      var o=findObservation(target.wellId,target.obsId);
+      if(!o){ toast("That observation no longer exists \u2014 photo not added.",true); return; }
+      return storePhoto(o.id,dataUri).then(function(ref){
+        pushHistory(); o.photo=ref;
+        if(obsEditorTarget&&obsEditorTarget.obsId===o.id) renderObsEditor();
+        refreshBehindEditor(); scoreChanged();
+        toast("Photo added and saved ("+Math.round(dataUri.length*0.75/1024)+" KB after compression).");
+      });
+    }).catch(function(e){ toast(e.message||"Could not read that image.",true); });
+  });
+
+  /* Diagnostics: editor line + Guide test-photo button. */
+  function diagnosticsText(){
+    return openDB().then(function(db){
+      if(!db) return "Photo storage: IndexedDB unavailable on this device \u2014 photos are kept in the plate record instead.";
+      return idbCount().then(function(n){
+        return "Photo storage: IndexedDB, "+n+" photo"+(n===1?"":"s")+" on this device.";
+      });
+    });
+  }
+  window.__hangittPhotoDiagnostics=diagnosticsText;
+  var _renderObsEditor=renderObsEditor;
+  renderObsEditor=function(){
+    _renderObsEditor();
+    hydrateImgs(document);
+    var el=$("oe-photo-diag");
+    if(el) diagnosticsText().then(function(t){ el.textContent=t; });
+  };
+  new MutationObserver(function(){
+    var guide=document.querySelector(".guide");
+    if(!guide||guide.querySelector("#photo-diag-box")) return;
+    var box=document.createElement("div");
+    box.id="photo-diag-box";
+    box.innerHTML="<h3>Photo check</h3>"+
+      "<p id='photo-diag-line'>Checking photo storage\u2026</p>"+
+      "<p>If a photo will not show, press <b>Test photo</b>: Hangitt creates a test image, stores it the same way as a drop photo, and displays it here. "+
+      "If the test image shows, storage and display work on this device and the problem is the original photo file (try <b>Take photo</b>). "+
+      "If it does not show, tell Muse exactly what this line says.</p>"+
+      "<button type='button' class='btn small' id='photo-test-btn'>Test photo</button> "+
+      "<span id='photo-test-result' style='font-size:12.5px'></span>"+
+      "<div id='photo-test-img' style='margin-top:8px'></div>";
+    guide.appendChild(box);
+    diagnosticsText().then(function(t){
+      var el=$("photo-diag-line"); if(el) el.textContent=t;
+    });
+    $("photo-test-btn").addEventListener("click",function(){
+      var res=$("photo-test-result"), holder=$("photo-test-img");
+      res.textContent="Testing\u2026"; holder.innerHTML="";
+      var c=document.createElement("canvas"); c.width=640; c.height=480;
+      var x=c.getContext("2d");
+      var g=x.createLinearGradient(0,0,640,480);
+      g.addColorStop(0,"#7d8b6a"); g.addColorStop(1,"#22384f");
+      x.fillStyle=g; x.fillRect(0,0,640,480);
+      x.fillStyle="#fff"; x.font="700 54px Arial";
+      x.fillText("Hangitt test",110,250);
+      var uri=c.toDataURL("image/jpeg",0.85);
+      storePhoto("__hangitt_test__",uri).then(function(ref){
+        var img=document.createElement("img");
+        img.alt="Hangitt test photo";
+        img.style.cssText="width:220px;max-width:100%;border-radius:6px;display:block";
+        img.onload=function(){
+          res.textContent="Test photo stored ("+ref+") and displayed \u2713";
+          diagnosticsText().then(function(t){
+            var el=$("photo-diag-line"); if(el) el.textContent=t;
+          });
+        };
+        img.onerror=function(){
+          res.textContent="Test photo stored ("+ref+") but could NOT be displayed on this device.";
+        };
+        holder.appendChild(img);
+        if(ref.indexOf("idb:")===0){
+          photoObjectUrl(ref).then(function(url){ img.src=url||uri; });
+        }else img.src=ref;
+      }).catch(function(e){
+        res.textContent="Test photo failed: "+(e&&e.message||e);
+      });
+    });
+  }).observe(document.body,{childList:true,subtree:true});
+})();
+
 /* Small handle for automated self-tests. */
 window.CrystallizationPlate={
   getState:function(){ return JSON.parse(snapshot()); },
@@ -4956,6 +6097,10 @@ window.CrystallizationPlate={
   latestObservation:latestObservation, dayNumber:dayNumber,
   openScoringPopup:openScoringPopup, openObservationEditor:openObservationEditor,
   applyScore:applyScore, processPhotoFile:processPhotoFile,
+  healPhoto:window.__hangittHealPhoto, suggestTerms:window.__hangittSuggest,
+  storePhoto:window.__hangittStorePhoto, migratePhotos:window.__hangittMigratePhotos,
+  photoCount:window.__hangittPhotoCount, photoDiagnostics:window.__hangittPhotoDiagnostics,
+  photoObjectUrl:window.__hangittPhotoObjectUrl,
   hasAnyScores:hasAnyScores, exportScoresEnabled:exportScoresEnabled,
   exportFileSuffix:exportFileSuffix,
   setSaveWithScores:function(v){ includeScoresInExport=(v==null?null:!!v); },
@@ -4966,7 +6111,9 @@ window.CrystallizationPlate={
   methodsPDBText:methodsPDBText, scaleBufferConcentrations:scaleBufferConcentrations,
   observationOn:observationOn, dropsPairText:dropsPairText,
   setScoreDrop:function(n){ scoreDrop=n; },
-  getScoreDrop:function(){ return scoreDrop; }
+  getScoreDrop:function(){ return scoreDrop; },
+  getSelected:function(){ return Array.from(selected); },
+  isSelectMode:function(){ return selectMode; }
 };
 </script>
 </body>

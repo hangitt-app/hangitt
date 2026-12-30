@@ -8,7 +8,12 @@ plates — for protein crystallography screens, from setting up the
 plate to scoring drops as crystals appear, optimising around hits,
 and writing up the condition.
 
-**Version 1.2.0** — plate types (hanging drop 24/96, sitting drop
+**Version 1.2.1** — phone-first update: readable 48/96-well plates
+on a phone (swipe sideways, no squeezed text), tap-a-well scoring,
+long-press well options, grouping from the phone, double-tap
+detailed editor, crystallisation autocomplete while typing buffers,
+more reliable drop photos (Take photo / Choose photo), and a calmer
+default text size. Plate types (hanging drop 24/96, sitting drop
 24/48/96), several drops per well each scored separately,
 **Optimize from my hits** with a pipetting sheet, a plain-language
 **What next?** advisor, a live protein budget, Methods / PDB text
@@ -16,7 +21,7 @@ from a hit well, and a **Cite Hangitt** button. Ungrouped wells show
 buffer components stacked with no plus signs; grouped lanes keep the
 one-line `A + B + C` form.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25753808.svg)](https://doi.org/10.5281/zenodo.25753808)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25753807.svg)](https://doi.org/10.5281/zenodo.25753807)
 
 ## Use it
 
@@ -71,11 +76,21 @@ and your autosaved plate carries over when you update.
   and each scored separately.
 - Text formatting for chemical formulae: bold, subscript,
   superscript, black/red colour and font size.
-- **Drop scoring:** click **Score drops**, pick a score (clear,
-  precipitate, phase separation, microcrystals, crystals, salt,
-  skin/other) and click wells — each click is recorded and
-  autosaved instantly, no Save button. Add a note and a photo to
-  any observation; photos are compressed automatically.
+- **Drop scoring:** click **Score drops**, then tap/click a well
+  and choose what you see (clear, precipitate, phase separation,
+  microcrystals, crystals, salt, skin/other) — recorded and
+  autosaved instantly, no Save button. The scoring grid keeps the
+  plate shape (24-well = 6 columns) and swipes sideways on a phone.
+  Add a note and a photo to any observation (**Take photo** or
+  **Choose photo**); photos are stored on the device and embedded
+  in the saved JSON.
+- **On your phone:** 48/96-well plates keep readable cells and
+  swipe sideways; long buffers scroll inside the well box;
+  **long-press** a well for copy buffer, copy row drop ratios,
+  score, group and more; **double-tap** opens the detailed editor;
+  grouping works via **Select multiple** with a bottom Group bar.
+  Typing a buffer offers crystallisation autocomplete suggestions
+  (ammonium sulfate, PEG 3350, HEPES…).
 - **Photo timeline and heatmap:** every well keeps its dated
   observations (Day 0, Day 3, Day 7…), and the whole plate can be
   coloured by drop score as of any date, with counts per score.
@@ -108,7 +123,7 @@ If Hangitt helped your work, please cite it:
 
 > Chowdhury, B. (2026). *Hangitt: an offline tool for documenting,
 > scoring and optimising vapour-diffusion crystallisation plates*
-> (Version 1.2.0) [Software]. https://doi.org/10.5281/zenodo.25753808
+> (Version 1.2.1) [Software]. https://doi.org/10.5281/zenodo.25753807
 
 ```bibtex
 @software{chowdhury_hangitt_2026,
@@ -116,15 +131,15 @@ If Hangitt helped your work, please cite it:
   title   = {Hangitt: an offline tool for documenting, scoring and
              optimising vapour-diffusion crystallisation plates},
   year    = {2026},
-  version = {1.2.0},
+  version = {1.2.1},
   url     = {https://github.com/hangitt-app/hangitt},
   orcid   = {0009-0002-2475-5873},
-  doi     = {10.5281/zenodo.25753808}
+  doi     = {10.5281/zenodo.25753807}
 }
 ```
 
 Author ORCID: [0009-0002-2475-5873](https://orcid.org/0009-0002-2475-5873).
-Please cite the version you used (DOI: [10.5281/zenodo.25753808](https://doi.org/10.5281/zenodo.25753808);
+Please cite the version you used (DOI: [10.5281/zenodo.25753807](https://doi.org/10.5281/zenodo.25753807);
 all versions: [10.5281/zenodo.25753807](https://doi.org/10.5281/zenodo.25753807)).
 The same citation is available
 inside the app from the **Cite Hangitt** button in the footer.
