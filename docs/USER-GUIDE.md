@@ -69,7 +69,15 @@ from an earlier version carries over when you update.
 4. Set protein and reservoir volumes per well; the drop ratio is
    calculated for you and shown unreduced (2:2 stays 2:2).
 5. Double-click a well (or press Enter) for the detailed editor;
-   right-click for copy, duplicate, group and clear actions.
+   right-click for copy, duplicate, group and clear actions. On a
+   phone, **double-tap** opens the detailed editor and
+   **long-press** opens well options (Score drop, Copy/Paste buffer,
+   Copy/Paste row drop ratios, Select for grouping, Group, Ungroup,
+   Edit, Clear).
+6. While typing a buffer, crystallisation **autocomplete**
+   suggestions appear under the field (ammonium sulfate/sulphate,
+   phosphate, PEG 3350, HEPES, salts…). Tap one to insert it; the
+   cursor stays in the buffer box so you can keep typing.
 
 ## Drops per well
 
@@ -87,9 +95,11 @@ differ in drop ratio — for example A1 at 1 µL + 1 µL and A2 at
 
 1. Select the wells: click the first, then **⌘-click** (or
    Ctrl-click) the others; **⇧-click** selects a range. On a phone
-   or tablet, press **Select multiple** above the plate and tap
-   the wells. Grouped wells must be adjacent (one connected block).
-2. Click **Group selected wells**. Grouped wells get a tint, a left
+   or tablet, press **Select multiple** above the plate (or
+   long-press a well → **Select for grouping**) and tap the wells;
+   a bottom bar shows **Group n wells · Ungroup · Done**. Grouped
+   wells must be adjacent (one connected block).
+2. Click **Group selected wells** (on a phone, the bottom bar). Grouped wells get a tint, a left
    bar and a "Group N" badge; they remain separate wells with their
    own identifiers and drop ratios.
 3. Editing the buffer of any well in the group updates the whole
@@ -108,7 +118,8 @@ differ in drop ratio — for example A1 at 1 µL + 1 µL and A2 at
 Select text in a buffer condition, notes field or metadata value,
 then use the Format buttons: **Bold**, **Subscript**,
 **Superscript**, **Black**, **Red** and a **Size** menu (75%,
-100%, 125%, 150%). Ordinary characters are safe: typing **~25%**,
+100% normal, 125%, 150%). Since v1.2.1 the normal text size is
+calmer on phone and computer, and screen and export match. Ordinary characters are safe: typing **~25%**,
 **10^6** or **\*\*** as plain text stays plain text. Formatting
 shows on the plate and in the export, and is saved in the JSON
 file. Notes are blank by default; the exported setup date is shown
@@ -120,25 +131,42 @@ Click **Score drops** to open the scoring popup — everything
 scoring-related lives there, so the side panel stays short.
 
 1. Check the **date** (today by default) and, with several drops
-   per well, the **Drop** selector.
-2. Pick a **score**: Clear, Precipitate, Phase separation,
-   Microcrystals, Crystals, Salt crystals, or Skin/other.
-3. **Click wells** one after another. Each click records that score
-   for that date and **autosaves instantly** — there is no Save
-   button. The counter shows progress (e.g. n / 24 scored).
-4. Clicking a well again with a different score updates that day's
-   observation. Clicking with the same score again removes it —
-   unless it has a note or photo, which are protected from an
-   accidental second click; use **Erase** or Delete for those.
-5. Keyboard: **1–7** choose a score, **0** erases, arrow keys move
-   between wells, **Enter** applies. Undo (⌘Z) reverses each click.
+   per well, the **Drop** selector. The scoring grid keeps the
+   plate shape — a 24-well plate always shows 6 columns in a row —
+   and swipes sideways on a phone.
+2. **Tap/click a well**, then choose what you see in the sheet
+   that opens: Clear, Precipitate, Phase separation,
+   Microcrystals, Crystals, Salt crystals, or Skin/other. It is
+   recorded and **autosaved instantly** — there is no Save button.
+   The counter shows progress (e.g. n / 24 scored).
+3. Tapping a well again with a different score updates that day's
+   observation; tapping the same score again does nothing, so a
+   note/photo is never lost accidentally — use **Erase** to remove.
+4. Keyboard (computer): **1–7** score the focused well, **0**
+   erases, arrow keys move, **Enter** opens the observation sheet.
+   Undo (⌘Z) reverses each score.
 
-Click a scored well's chip or timeline entry to add a **note**
-(autosaves as you type) or a **photo** (camera or photo library on
-a phone; photos are compressed automatically). The selected well's
-**timeline** lists dated observations with Day N from the setup
-date. Tick **Heatmap as of** to colour the whole plate by latest
-score on or before a date, with counts per score.
+Add a **note** (autosaves as you type) or a **photo** to any
+observation: **Take photo** uses the camera, **Choose photo**
+picks from the library. Photos are converted to standard JPEG,
+stored in the device photo database (not bloating autosave), and
+embedded into the plate JSON when you press **Save**, so they
+travel with the file. If a photo ever fails to display, Guide →
+**Photo check → Test photo** verifies storage on your device. The
+selected well's **timeline** lists dated observations with Day N
+from the setup date. Tick **Heatmap as of** to colour the whole
+plate by latest score on or before a date, with counts per score.
+
+## On your phone
+
+- 24-well plates fit the screen; 48/96-well plates keep readable
+  cells — **swipe sideways** to see all wells. Long buffer text
+  scrolls inside the well box instead of stretching it.
+- **Tap** selects a well, **double-tap** opens the detailed
+  editor, **long-press** opens well options.
+- **Grouping:** Select multiple → tap adjacent wells → bottom
+  **Group n wells** bar.
+- **Scoring:** tap the well first, then the observation.
 
 ## Protein budget and pipetting sheet
 
@@ -217,10 +245,10 @@ in the footer for plain-text and BibTeX forms, or use:
 
 > Chowdhury, B. (2026). *Hangitt: an offline tool for documenting,
 > scoring and optimising vapour-diffusion crystallisation plates*
-> (Version 1.2.0) [Software]. https://doi.org/10.5281/zenodo.25753808
+> (Version 1.2.1) [Software]. https://doi.org/10.5281/zenodo.25753807
 
 Author ORCID: 0009-0002-2475-5873. Please cite the version you
-used (DOI: 10.5281/zenodo.25753808; all versions: 10.5281/zenodo.25753807).
+used (DOI: 10.5281/zenodo.25753807; all versions: 10.5281/zenodo.25753807).
 
 ## Good practice
 
