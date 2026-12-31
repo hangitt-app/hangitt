@@ -245,10 +245,10 @@ in the footer for plain-text and BibTeX forms, or use:
 
 > Chowdhury, B. (2026). *Hangitt: an offline tool for documenting,
 > scoring and optimising vapour-diffusion crystallisation plates*
-> (Version 1.2.1) [Software]. https://doi.org/10.5281/zenodo.25753807
+> (Version 1.2.1) [Software]. https://doi.org/10.5281/zenodo.25809264
 
 Author ORCID: 0009-0002-2475-5873. Please cite the version you
-used (DOI: 10.5281/zenodo.25753807; all versions: 10.5281/zenodo.25753807).
+used (DOI: 10.5281/zenodo.25809264; all versions: 10.5281/zenodo.25753807).
 
 ## Good practice
 
