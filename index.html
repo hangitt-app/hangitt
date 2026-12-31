@@ -2722,7 +2722,7 @@ function openGuide(){
    "<li><b>Android (Chrome):</b> open the live Hangitt link, then press <b>Install app</b> in the footer (or Chrome menu \u2192 <b>Install app / Add to Home screen</b>). Hangitt opens full-screen from its own icon and works offline.</li>"+
    "<li><b>iPhone / iPad (Safari):</b> open the live Hangitt link in Safari, tap the <b>Share</b> button, choose <b>Add to Home Screen</b>, then <b>Add</b>. The <b>Install app</b> button in the footer shows these steps.</li>"+
    "<li>Your plates stay on your device. Note: the installed app keeps its own autosave, separate from the browser tab — a plate autosaved in the browser will not automatically appear in the installed app (and the other way round). Use <b>Save</b> to download the JSON and <b>Open</b> it in the other copy to move a plate.</li></ul>"+
-   "<h3>Citing Hangitt</h3><ul><li>If Hangitt helped your work, please cite it: press <b>Cite Hangitt</b> in the footer for plain-text and BibTeX forms. Please cite the version you used. DOI: 10.5281/zenodo.25753807 (all versions; cite the version you used).</li></ul>"+
+   "<h3>Citing Hangitt</h3><ul><li>If Hangitt helped your work, please cite it: press <b>Cite Hangitt</b> in the footer for plain-text and BibTeX forms. Please cite the version you used. DOI: 10.5281/zenodo.25809264 (all versions: 10.5281/zenodo.25753807).</li></ul>"+
    "<h3>Keyboard</h3><ul><li>With the plate focused: arrow keys move between wells, Enter edits, Delete clears the selection. Esc cancels copy/duplicate targeting or closes a popup, ⌘S saves, ⌘O opens. In the Score drops popup: tap a well and choose an observation, or 1–7 score the focused well, 0 erases, arrows move, Enter opens the observation panel.</li></ul>"+
    "</div><div class='modal-actions'><button class='btn primary' id='g-close'>Close</button></div>");
   $("g-close").addEventListener("click",closeModal);
@@ -5226,7 +5226,7 @@ $("btn-optimize").addEventListener("click",optimizeFromHits);
 /* ---------------- cite ---------------- */
 var APP_VERSION="1.2.1";
 function citationPlain(){
-  return "Chowdhury, B. (2026). Hangitt: an offline tool for documenting, scoring and optimising vapour-diffusion crystallisation plates (Version "+APP_VERSION+") [Software]. https://doi.org/10.5281/zenodo.25753807";
+  return "Chowdhury, B. (2026). Hangitt: an offline tool for documenting, scoring and optimising vapour-diffusion crystallisation plates (Version "+APP_VERSION+") [Software]. https://doi.org/10.5281/zenodo.25809264";
 }
 function citationBibtex(){
   return "@software{chowdhury_hangitt_2026,\n"+
@@ -5237,7 +5237,7 @@ function citationBibtex(){
     "  version = {"+APP_VERSION+"},\n"+
     "  url     = {https://github.com/hangitt-app/hangitt},\n"+
     "  orcid   = {0009-0002-2475-5873},\n"+
-    "  doi     = {10.5281/zenodo.25753807}\n"+
+    "  doi     = {10.5281/zenodo.25809264}\n"+
     "}";
 }
 function openCite(){
@@ -5246,7 +5246,7 @@ function openCite(){
     '<p>If Hangitt helped your work, please cite it. Copy either form:</p>'+
     '<div class="field"><label>Plain text</label><textarea id="cite-plain" rows="4" readonly style="width:100%">'+esc(citationPlain())+'</textarea></div>'+
     '<div class="field"><label>BibTeX</label><textarea id="cite-bibtex" rows="9" readonly style="width:100%;font-family:ui-monospace,Menlo,monospace;font-size:12.5px">'+esc(citationBibtex())+'</textarea></div>'+
-    '<p class="hint">Author ORCID: <a href="https://orcid.org/0009-0002-2475-5873" target="_blank" rel="noopener">0009-0002-2475-5873</a>. Please cite the version you used. DOI: 10.5281/zenodo.25753807 (all versions; cite the version you used).</p>'+
+    '<p class="hint">Author ORCID: <a href="https://orcid.org/0009-0002-2475-5873" target="_blank" rel="noopener">0009-0002-2475-5873</a>. Please cite the version you used. DOI: 10.5281/zenodo.25809264 (all versions: 10.5281/zenodo.25753807).</p>'+
     '<div class="modal-actions"><button class="btn" id="cite-copy-plain">Copy plain text</button>'+
     '<button class="btn" id="cite-copy-bibtex">Copy BibTeX</button>'+
     '<button class="btn primary" id="cite-close">Close</button></div>');

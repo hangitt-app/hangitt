@@ -21,7 +21,7 @@ from a hit well, and a **Cite Hangitt** button. Ungrouped wells show
 buffer components stacked with no plus signs; grouped lanes keep the
 one-line `A + B + C` form.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25753807.svg)](https://doi.org/10.5281/zenodo.25753807)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25809264.svg)](https://doi.org/10.5281/zenodo.25809264)
 
 ## Use it
 
@@ -123,7 +123,7 @@ If Hangitt helped your work, please cite it:
 
 > Chowdhury, B. (2026). *Hangitt: an offline tool for documenting,
 > scoring and optimising vapour-diffusion crystallisation plates*
-> (Version 1.2.1) [Software]. https://doi.org/10.5281/zenodo.25753807
+> (Version 1.2.1) [Software]. https://doi.org/10.5281/zenodo.25809264
 
 ```bibtex
 @software{chowdhury_hangitt_2026,
@@ -134,12 +134,12 @@ If Hangitt helped your work, please cite it:
   version = {1.2.1},
   url     = {https://github.com/hangitt-app/hangitt},
   orcid   = {0009-0002-2475-5873},
-  doi     = {10.5281/zenodo.25753807}
+  doi     = {10.5281/zenodo.25809264}
 }
 ```
 
 Author ORCID: [0009-0002-2475-5873](https://orcid.org/0009-0002-2475-5873).
-Please cite the version you used (DOI: [10.5281/zenodo.25753807](https://doi.org/10.5281/zenodo.25753807);
+Please cite the version you used (DOI: [10.5281/zenodo.25809264](https://doi.org/10.5281/zenodo.25809264);
 all versions: [10.5281/zenodo.25753807](https://doi.org/10.5281/zenodo.25753807)).
 The same citation is available
 inside the app from the **Cite Hangitt** button in the footer.
